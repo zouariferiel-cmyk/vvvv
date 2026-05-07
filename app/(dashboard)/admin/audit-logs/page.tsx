@@ -152,7 +152,7 @@ export default function AuditLogsPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t('auditLogs')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('auditLogs')}</h1>
           <p className="text-muted-foreground">{t('completeSystemActi')}</p>
         </div>
         <Button onClick={onExport} disabled={filtered.length === 0}>
@@ -219,50 +219,50 @@ export default function AuditLogsPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('timestamp')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('account')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('ipAddress')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('action')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('resource')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('details')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('timestamp')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('account')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('ipAddress')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('action')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('resource')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('details')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {isFetching ? (
                     <tr>
-                      <td className="py-6 px-6 text-muted-foreground" colSpan={6}>
+                      <td className="py-4 px-4 text-muted-foreground" colSpan={6}>
                         {t('loading')}
                       </td>
                     </tr>
                   ) : error ? (
                     <tr>
-                      <td className="py-6 px-6 text-destructive" colSpan={6}>
+                      <td className="py-4 px-4 text-destructive" colSpan={6}>
                         {error}
                       </td>
                     </tr>
                   ) : filtered.length === 0 ? (
                     <tr>
-                      <td className="py-6 px-6 text-muted-foreground" colSpan={6}>
+                      <td className="py-4 px-4 text-muted-foreground" colSpan={6}>
                         {t('noLogs')}
                       </td>
                     </tr>
                   ) : (
                     filtered.map((log) => (
                         <tr key={log.id} className="border-b border-border hover:bg-muted/30 transition-colors">
-                          <td className="py-4 px-6 text-muted-foreground text-xs">
+                          <td className="py-4 px-4 text-muted-foreground text-xs">
                             {new Date(log.createdAt).toLocaleString()}
                           </td>
-                          <td className="py-4 px-6 text-foreground font-medium">
+                          <td className="py-4 px-4 text-foreground font-medium">
                             {log.accountName || t('system')}
                           </td>
-                          <td className="py-4 px-6 font-mono text-[10px] text-muted-foreground">
+                          <td className="py-4 px-4 font-mono text-[10px] text-muted-foreground">
                             {log.ipAddress || "0.0.0.0"}
                           </td>
-                          <td className="py-4 px-6 text-muted-foreground">{log.actionType || "—"}</td>
-                          <td className="py-4 px-6">
+                          <td className="py-4 px-4 text-muted-foreground">{log.actionType || "—"}</td>
+                          <td className="py-4 px-4">
                             <Badge variant="outline">{log.entityName || "—"}</Badge>
                           </td>
-                          <td className="py-4 px-6 text-muted-foreground text-xs max-w-sm">
+                          <td className="py-4 px-4 text-muted-foreground text-xs max-w-sm">
                             {log.details || "—"}
                           </td>
                         </tr>

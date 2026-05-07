@@ -69,7 +69,7 @@ export default function BiDashboardPage() {
   }, [data])
 
   if (isLoading) {
-    return <div className="p-8 text-center animate-pulse text-muted-foreground">Loading Analytics Engine...</div>
+    return <div className="p-4 sm:p-6 text-center animate-pulse text-muted-foreground">Loading Analytics Engine...</div>
   }
 
   return (
@@ -81,7 +81,7 @@ export default function BiDashboardPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
              <div className="bg-primary/10 p-2 rounded-xl">
                <BarChartIcon className="h-6 w-6 text-primary" />
              </div>
@@ -104,7 +104,7 @@ export default function BiDashboardPage() {
       </motion.div>
 
       {/* Primary KPI Cards */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
         <KpiCard 
            title={t('totalSpend')} 
            value={`$${data?.totalMaintenanceCost?.toLocaleString()}`} 
@@ -139,11 +139,11 @@ export default function BiDashboardPage() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-7">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-7">
         {/* Cost by Type Chart */}
         <Card className="lg:col-span-4 border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader>
-            <CardTitle className="text-lg">{t('maintenanceSpendByType')}</CardTitle>
+            <CardTitle className="text-base sm:text-lg">{t('maintenanceSpendByType')}</CardTitle>
             <CardDescription>{t('financialDistDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px]">
@@ -186,7 +186,7 @@ export default function BiDashboardPage() {
         {/* Work Order Distribution Chart */}
         <Card className="lg:col-span-3 border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border overflow-hidden relative">
           <CardHeader>
-            <CardTitle className="text-lg">{t('operationalHealthCheck')}</CardTitle>
+            <CardTitle className="text-base sm:text-lg">{t('operationalHealthCheck')}</CardTitle>
             <CardDescription>{t('statusDistDesc')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px] flex items-center justify-center">
@@ -210,18 +210,18 @@ export default function BiDashboardPage() {
                </PieChart>
              </ResponsiveContainer>
              <div className="absolute top-[57%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                <p className="text-3xl font-bold tracking-tighter">{data?.totalWorkOrders}</p>
+                <p className="text-2xl sm:text-3xl font-bold tracking-tighter">{data?.totalWorkOrders}</p>
                 <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">{t('totalWo')}</p>
              </div>
           </CardContent>
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
          {/* Reliability Leaderboard */}
          <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
            <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                 <ShieldAlert className="h-5 w-5 text-indigo-500" />
                 {t('reliabilityCompliance')}
               </CardTitle>
@@ -240,7 +240,7 @@ export default function BiDashboardPage() {
          {/* Efficiency Summary */}
          <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border bg-gradient-to-br from-primary/5 to-transparent">
             <CardHeader>
-               <CardTitle className="text-lg">{t('efficiencyInsights')}</CardTitle>
+               <CardTitle className="text-base sm:text-lg">{t('efficiencyInsights')}</CardTitle>
                <CardDescription>{t('aiObservationsDesc')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -272,7 +272,7 @@ function KpiCard({ title, value, description, trend, icon, color, inverseTrend =
 
   return (
     <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border hover:shadow-2xl transition-all duration-300">
-      <CardContent className="p-6">
+      <CardContent className="p-4">
         <div className="flex items-center justify-between mb-2">
            <div className={cn("p-2 rounded-lg bg-muted", color)}>
              {icon}

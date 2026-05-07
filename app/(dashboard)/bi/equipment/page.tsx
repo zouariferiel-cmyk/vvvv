@@ -216,7 +216,7 @@ export default function BiEquipmentPage() {
           <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/30">
             <BarChart2 className="h-6 w-6 text-violet-600 dark:text-violet-400" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t('bIEquipmentKPIs')}
           </h1>
         </div>
@@ -362,7 +362,7 @@ export default function BiEquipmentPage() {
       </div>
 
       {/* ── CHARTS ROW 1 ── */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         {/* Equipment by Category */}
         <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader>
@@ -447,7 +447,7 @@ export default function BiEquipmentPage() {
       </div>
 
       {/* ── CHARTS ROW 2 ── */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         {/* Status donut */}
         <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader>

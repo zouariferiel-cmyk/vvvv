@@ -172,7 +172,7 @@ export default function NewClaimPage() {
           </Button>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+          <h1 className="text-2xl font-bold text-foreground sm:text-2xl sm:text-3xl">
             {t("newClaimTitle")}
           </h1>
           <p className="text-muted-foreground">
@@ -321,9 +321,9 @@ export default function NewClaimPage() {
                 <label className="text-sm font-medium">
                   {t('photosOptional')}
                 </label>
-                <div className="flex items-center justify-center rounded-lg border-2 border-dashed border-border p-8 transition-colors hover:border-primary/50">
+                <div className="flex items-center justify-center rounded-lg border-2 border-dashed border-border p-4 sm:p-6 transition-colors hover:border-primary/50">
                   <div className="text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+                    <div className="mx-auto flex h-10 w-12 items-center justify-center rounded-full bg-muted">
                       <Camera className="h-6 w-6 text-muted-foreground" />
                     </div>
                     <p className="mt-2 text-sm text-muted-foreground">

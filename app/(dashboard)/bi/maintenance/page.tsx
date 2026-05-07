@@ -125,7 +125,7 @@ export default function MaintenanceDashboard(){
       {/* Header */}
       <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-3">
             <div className="p-2 rounded-xl bg-violet-100 dark:bg-violet-900/30"><Wrench className="h-6 w-6 text-violet-600"/></div>
             {t('maintenanceDashboard')}
           </h1>
@@ -185,7 +185,7 @@ export default function MaintenanceDashboard(){
       </div>
 
       {/* Row 1: WO Trends + Type Pie */}
-      <div className="grid gap-6 lg:grid-cols-7">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-7">
         <Card className="lg:col-span-4 border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader><CardTitle className="text-base">{t('workOrderTrends')}</CardTitle><CardDescription>{t('woTrendsDesc')}</CardDescription></CardHeader>
           <CardContent className="h-[300px]">
@@ -224,7 +224,7 @@ export default function MaintenanceDashboard(){
       </div>
 
       {/* Row 2: Cost trend + Status breakdown */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
         <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader><CardTitle className="text-base">{t('monthlyCostCurve')}</CardTitle><CardDescription>{t('monthlyCostTrendDesc')}</CardDescription></CardHeader>
           <CardContent className="h-[280px]">
@@ -287,7 +287,7 @@ export default function MaintenanceDashboard(){
         <CardContent>
           <div className="space-y-3">
             {filteredWos.length===0?(
-              <p className="text-center text-muted-foreground italic py-6">{t('noWorkOrdersMatch')}</p>
+              <p className="text-center text-muted-foreground italic py-4">{t('noWorkOrdersMatch')}</p>
             ):filteredWos.slice(0,8).map((wo,i)=>(
               <div key={i} className="flex justify-between items-center p-4 bg-muted/30 rounded-xl hover:bg-muted/50 transition-colors">
                 <div>

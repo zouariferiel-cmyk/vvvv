@@ -22,12 +22,12 @@ function KpiCard({ title, value, description, icon, color, trend, inverseTrend =
   
   return (
     <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
-      <CardContent className="p-6">
+      <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div className="space-y-2">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <div className="flex items-center gap-2">
-              <span className="text-3xl font-bold tracking-tight">{value}</span>
+              <span className="text-2xl sm:text-3xl font-bold tracking-tight">{value}</span>
             </div>
             {description && <p className="text-xs text-muted-foreground">{description}</p>}
           </div>
@@ -78,19 +78,19 @@ export default function BiomedicalDashboard() {
   }, [])
 
   if (isLoading) {
-    return <div className="p-8 text-center animate-pulse text-muted-foreground">{t('loadingBiomedicalProfile')}</div>
+    return <div className="p-4 sm:p-6 text-center animate-pulse text-muted-foreground">{t('loadingBiomedicalProfile')}</div>
   }
 
   return (
     <motion.div initial="initial" animate="animate" className="space-y-6 pb-12">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('biomedicalEngineering')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t('biomedicalEngineering')}</h1>
           <p className="text-muted-foreground">{t('healthAndCompliance')}</p>
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
         <KpiCard 
            title={t('criticalEquipment')} 
            value="156" 
@@ -123,7 +123,7 @@ export default function BiomedicalDashboard() {
 
       <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
         <CardHeader>
-          <CardTitle className="text-lg">{t('equipmentHealthStat')}</CardTitle>
+          <CardTitle className="text-base sm:text-lg">{t('equipmentHealthStat')}</CardTitle>
           <CardDescription>{t('realTimeHealthIndic')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -139,7 +139,7 @@ export default function BiomedicalDashboard() {
 
       <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border mt-6">
         <CardHeader>
-          <CardTitle className="text-lg">{t('complianceSafetyAle')}</CardTitle>
+          <CardTitle className="text-base sm:text-lg">{t('complianceSafetyAle')}</CardTitle>
           <CardDescription>{t('activeAlertsRequiri')}</CardDescription>
         </CardHeader>
         <CardContent>

@@ -304,7 +304,7 @@ export default function KanbanPage() {
       </div>
 
       <div className={cn(
-        "flex gap-6 overflow-x-auto pb-12 pt-2 px-2 min-h-[75vh] scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent hover:scrollbar-thumb-primary/40 transition-all",
+        "flex gap-3 sm:gap-4 overflow-x-auto pb-12 pt-2 px-2 min-h-[75vh] scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent hover:scrollbar-thumb-primary/40 transition-all",
         "mask-fade-right" // Optional: custom CSS mask for fading edge
       )}>
       {COLUMNS.map(column => {

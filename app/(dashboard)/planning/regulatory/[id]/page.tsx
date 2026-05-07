@@ -126,7 +126,7 @@ export default function RegulatoryPlanDetailPage() {
           </Button>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-bold tracking-tight">{plan.planCode}</h1>
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{plan.planCode}</h1>
               <Badge className={cn(
                     "ml-2",
                     plan.status === 'OVERDUE' ? 'bg-rose-500' : 
@@ -181,18 +181,18 @@ export default function RegulatoryPlanDetailPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
         {/* Main Content */}
         <div className="md:col-span-2 space-y-6">
           <Card className="border-border bg-card/40 backdrop-blur-sm rounded-2xl shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-primary" />
                 {t('configuration')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div>
                     <Label className="text-[10px] font-bold text-muted-foreground uppercase">{t('recurrence')}</Label>
                     <p className="text-sm font-bold flex items-center gap-1.5 mt-1">
@@ -233,7 +233,7 @@ export default function RegulatoryPlanDetailPage() {
           {/* History */}
           <Card className="border-border bg-card/40 backdrop-blur-sm rounded-2xl shadow-sm">
             <CardHeader>
-              <CardTitle className="text-lg flex items-center gap-2">
+              <CardTitle className="text-base sm:text-lg flex items-center gap-2">
                 <History className="h-5 w-5 text-indigo-500" />
                 {t('executionHistory')}
               </CardTitle>
@@ -286,14 +286,14 @@ export default function RegulatoryPlanDetailPage() {
                     )}>
                         {plan.status === 'OVERDUE' ? <AlertTriangle className="h-10 w-10" /> : <ShieldCheck className="h-10 w-10" />}
                     </div>
-                    <span className="text-xl font-black uppercase text-foreground">{plan.status}</span>
+                    <span className="text-lg sm:text-xl font-black uppercase text-foreground">{plan.status}</span>
                 </div>
 
                 <div className="space-y-4 pt-4 border-t border-border">
                     <div className="flex flex-col gap-1">
                         <span className="text-[10px] font-bold text-muted-foreground uppercase">{t('nextDue')}</span>
                         <div className="flex items-baseline gap-2">
-                            <span className="text-xl font-bold">{format(new Date(plan.nextDueDate), 'dd MMM')}</span>
+                            <span className="text-lg sm:text-xl font-bold">{format(new Date(plan.nextDueDate), 'dd MMM')}</span>
                             <span className="text-muted-foreground text-xs">{format(new Date(plan.nextDueDate), 'yyyy')}</span>
                         </div>
                         <p className="text-[10px] text-muted-foreground">

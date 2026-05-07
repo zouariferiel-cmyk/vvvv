@@ -236,7 +236,7 @@ export default function CalendarPage() {
     <Card className="shadow-xl border-border/40 overflow-hidden rounded-3xl">
       <CardHeader className={cn("flex flex-row items-center justify-between bg-muted/20 border-b border-border/60 py-4", isRTL ? "flex-row-reverse" : "")}>
         <div className={cn("flex flex-col", isRTL ? "text-right" : "")}>
-          <CardTitle className="text-xl font-bold bg-gradient-to-r from-primary to-indigo-600 bg-clip-text text-transparent">
+          <CardTitle className="text-lg sm:text-xl font-bold bg-gradient-to-r from-primary to-indigo-600 bg-clip-text text-transparent">
             {format(currentDate, "MMMM yyyy")}
           </CardTitle>
           <div className={cn("flex gap-4 mt-1", isRTL ? "flex-row-reverse" : "")}>

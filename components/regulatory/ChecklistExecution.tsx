@@ -98,7 +98,7 @@ export function ChecklistExecution({ woId, isEditable = true }: ChecklistExecuti
       <div className="h-1.5 w-full bg-indigo-500" />
       <CardHeader className="flex flex-row items-center justify-between">
         <div>
-          <CardTitle className="text-xl flex items-center gap-2">
+          <CardTitle className="text-lg sm:text-xl flex items-center gap-2">
             <ShieldCheck className="h-6 w-6 text-indigo-500" />
             {language === 'fr' ? 'Liste de Contrôle Réglementaire' : 'Regulatory Checklist'}
           </CardTitle>
@@ -165,7 +165,7 @@ export function ChecklistExecution({ woId, isEditable = true }: ChecklistExecuti
 
         {isEditable && (
             <div className="flex justify-end pt-4 border-t border-border/50">
-                <Button onClick={handleSave} disabled={isSaving} className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-6 shadow-lg shadow-indigo-600/20">
+                <Button onClick={handleSave} disabled={isSaving} className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl px-4 shadow-lg shadow-indigo-600/20">
                     {isSaving ? <Clock className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
                     {language === 'fr' ? 'Enregistrer la Progression' : 'Save Progress'}
                 </Button>

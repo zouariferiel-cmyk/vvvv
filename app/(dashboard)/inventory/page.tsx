@@ -241,7 +241,7 @@ export default function InventoryPage() {
       accessor: (part) => (
         <div className={cn(isRTL ? "text-right" : "text-left")}>
           <div className="flex items-center gap-3">
-            <span className="font-bold text-lg">{part.quantityInStock}</span>
+            <span className="font-bold text-base sm:text-lg">{part.quantityInStock}</span>
             {getStockBadge(part)}
           </div>
           <div className="text-[10px] text-muted-foreground mt-1 uppercase tracking-wider">
@@ -343,7 +343,7 @@ export default function InventoryPage() {
   )
 
   return (
-    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="flex-1 space-y-4 p-4 md:p-4 sm:p-6 pt-6" dir={isRTL ? "rtl" : "ltr"}>
       {/* KPIs */}
       <motion.div variants={fadeInUp} initial="initial" animate="animate" className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-4">
         <Card variant="glass" hover="lift" className="h-full">

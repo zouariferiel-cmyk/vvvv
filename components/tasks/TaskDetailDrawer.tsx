@@ -177,7 +177,7 @@ export function TaskDetailDrawer({ task, isOpen, onClose, onUpdate }: TaskDetail
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side={isRTL ? "left" : "right"} className="sm:max-w-2xl overflow-hidden p-0 flex flex-col" dir={isRTL ? "rtl" : "ltr"}>
-        <SheetHeader className="p-6 border-b">
+        <SheetHeader className="p-4 border-b">
            <div className={cn("flex items-center justify-between", isRTL ? "flex-row-reverse" : "")}>
               <div className={cn("space-y-1", isRTL ? "text-right" : "")}>
                 <div className={cn("flex items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
@@ -186,7 +186,7 @@ export function TaskDetailDrawer({ task, isOpen, onClose, onUpdate }: TaskDetail
                     <Lock className="h-3 w-3" /> WO-#{task.woId}
                   </span>
                 </div>
-                <SheetTitle className="text-xl font-bold tracking-tight">
+                <SheetTitle className="text-lg sm:text-xl font-bold tracking-tight">
                    {task.title || task.description}
                 </SheetTitle>
               </div>
@@ -194,7 +194,7 @@ export function TaskDetailDrawer({ task, isOpen, onClose, onUpdate }: TaskDetail
         </SheetHeader>
 
         <div className="flex-1 overflow-y-auto bg-muted/30">
-          <div className="p-6 space-y-6">
+          <div className="p-4 space-y-6">
             {/* KPIS */}
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-card p-4 rounded-xl border border-border space-y-3">
@@ -257,7 +257,7 @@ export function TaskDetailDrawer({ task, isOpen, onClose, onUpdate }: TaskDetail
                         </div>
                       ))
                     ) : (
-                      <div className="p-8 text-center text-muted-foreground italic text-sm">{t('noChecklist')}</div>
+                      <div className="p-4 sm:p-6 text-center text-muted-foreground italic text-sm">{t('noChecklist')}</div>
                     )}
                   </div>
 
@@ -375,7 +375,7 @@ export function TaskDetailDrawer({ task, isOpen, onClose, onUpdate }: TaskDetail
         </div>
 
         {/* FOOTER */}
-        <div className={cn("p-6 bg-background border-t flex items-center justify-between gap-4", isRTL ? "flex-row-reverse" : "")}>
+        <div className={cn("p-4 bg-background border-t flex items-center justify-between gap-4", isRTL ? "flex-row-reverse" : "")}>
            <div className={cn("flex items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
               {task.status !== 'IN_PROGRESS' && task.status !== 'DONE' && (
                 <Button className="bg-info hover:bg-info/90 text-info-foreground font-bold" onClick={() => handleUpdateStatus('IN_PROGRESS')}>

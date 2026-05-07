@@ -34,6 +34,7 @@ import type { WorkOrderResponse, TaskResponse, UserResponse, ClaimPhotoResponse,
 import { useAuth } from "@/lib/auth-context"
 import { claimsApi } from "@/lib/api/claims"
 import { useI18n } from "@/lib/i18n"
+import { translateEnum } from "@/lib/enum-mappers"
 import { format, differenceInMinutes, addMinutes } from "date-fns"
 import { fr, enUS, ar } from "date-fns/locale"
 import { usersApi } from "@/lib/api/users"
@@ -499,11 +500,11 @@ export default function WorkOrderDetailPage() {
   }
 
   if (isLoading) {
-    return <div className="p-8 text-center text-muted-foreground animate-pulse">{t('loadingWorkOrder')}</div>
+    return <div className="p-4 sm:p-6 text-center text-muted-foreground animate-pulse">{t('loadingWorkOrder')}</div>
   }
 
   if (error || !wo) {
-    return <div className="p-8 text-center text-rose-500">{error}</div>
+    return <div className="p-4 sm:p-6 text-center text-rose-500">{error}</div>
   }
 
   const isManager = user?.roleName?.toUpperCase() === 'ADMIN' || user?.roleName?.toUpperCase() === 'MAINTENANCE_MANAGER';
@@ -547,7 +548,7 @@ export default function WorkOrderDetailPage() {
           </Link>
           <div>
             <div className={cn("flex items-center gap-3", isRTL && "flex-row-reverse")}>
-              <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+              <h1 className="text-2xl font-bold text-foreground sm:text-2xl sm:text-3xl">
                 {wo.woCode}
               </h1>
               {wo.parentWoCode && (
@@ -805,13 +806,13 @@ export default function WorkOrderDetailPage() {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6 outline-none">
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
             <Card className="md:col-span-2 shadow-sm border-border/60">
               <CardHeader>
-                <CardTitle className={cn("text-lg", isRTL && "text-right")}>{t('interventionSummary')}</CardTitle>
+                <CardTitle className={cn("text-base sm:text-lg", isRTL && "text-right")}>{t('interventionSummary')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-8">
-                <div className={cn("grid grid-cols-2 sm:grid-cols-4 gap-6", isRTL && "text-right")}>
+                <div className={cn("grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4", isRTL && "text-right")}>
                   <div className="space-y-1">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{t('status')}</p>
                     <Badge variant="outline" className={`${getStatusBadgeClasses(wo.status)} border-none shadow-sm`}>{translateEnum('status', wo.status, language)}</Badge>
@@ -888,11 +889,11 @@ export default function WorkOrderDetailPage() {
             <div className="space-y-6">
               <Card className="shadow-sm border-border/60">
                 <CardHeader className="pb-2">
-                  <CardTitle className={cn("text-lg", isRTL && "text-right")}>{t('progress')}</CardTitle>
+                  <CardTitle className={cn("text-base sm:text-lg", isRTL && "text-right")}>{t('progress')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className={cn("flex items-center justify-between mb-2", isRTL && "flex-row-reverse")}>
-                    <span className="text-3xl font-bold text-foreground">{completionRate}%</span>
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">{completionRate}%</span>
                     <span className="text-xs text-muted-foreground">{tasks.filter(t => ['DONE', 'PASS'].includes(t.status)).length} / {tasks.length} {t('steps')}</span>
                   </div>
                   <Progress 
@@ -911,7 +912,7 @@ export default function WorkOrderDetailPage() {
 
               <Card className="shadow-sm border-border/60">
                 <CardHeader className={cn("pb-2 flex flex-row items-center justify-between", isRTL && "flex-row-reverse")}>
-                  <CardTitle className="text-lg">{t('schedule')}</CardTitle>
+                  <CardTitle className="text-base sm:text-lg">{t('schedule')}</CardTitle>
                   {(isManager || isAssignedTech) && wo.woType !== 'PREVENTIVE' && wo.woType !== 'REGULATORY' && (
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" onClick={() => setIsRescheduleDialogOpen(true)}>
                       <Edit className="h-4 w-4" />
@@ -954,7 +955,7 @@ export default function WorkOrderDetailPage() {
           ) : (
             <>
               <div className={cn("flex items-center justify-between", isRTL && "flex-row-reverse")}>
-                <h3 className={cn("text-lg font-bold flex items-center gap-2", isRTL && "flex-row-reverse")}>
+                <h3 className={cn("text-base sm:text-lg font-bold flex items-center gap-2", isRTL && "flex-row-reverse")}>
                   <CheckSquare className="h-5 w-5 text-primary" />
                   {t('interventionChecklist')}
                 </h3>
@@ -980,7 +981,7 @@ export default function WorkOrderDetailPage() {
           <div className="max-w-3xl mx-auto">
              <Card className="shadow-sm border-border/60">
                 <CardHeader className={cn("flex flex-row items-center justify-between pb-2", isRTL && "flex-row-reverse")}>
-                   <CardTitle className={cn("text-lg flex items-center gap-2", isRTL && "flex-row-reverse")}>
+                   <CardTitle className={cn("text-base sm:text-lg flex items-center gap-2", isRTL && "flex-row-reverse")}>
                       <Package className="h-5 w-5 text-primary" />
                       {t('partsConsumed')}
                    </CardTitle>
@@ -1021,7 +1022,7 @@ export default function WorkOrderDetailPage() {
         <TabsContent value="photos" className="outline-none">
            <Card className="shadow-sm border-border/60">
               <CardHeader>
-                 <CardTitle className={cn("text-lg", isRTL && "text-right")}>{t('originClaimPhotos')}</CardTitle>
+                 <CardTitle className={cn("text-base sm:text-lg", isRTL && "text-right")}>{t('originClaimPhotos')}</CardTitle>
               </CardHeader>
               <CardContent>
                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

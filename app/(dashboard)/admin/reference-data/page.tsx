@@ -331,7 +331,7 @@ export default function ReferenceDataPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t('referenceDataManage')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('referenceDataManage')}</h1>
           <p className="text-muted-foreground">{t('manageDepartmentsCat')}</p>
         </div>
         {tab !== "templates" && (
@@ -348,7 +348,7 @@ export default function ReferenceDataPage() {
           addKind === "template" ? "sm:max-w-2xl md:max-w-3xl" : "sm:max-w-[425px]"
         )}>
           <DialogHeader className="pb-2">
-            <DialogTitle className="text-xl">
+            <DialogTitle className="text-lg sm:text-xl">
               {editingTemplateId 
                 ? (t('editTemplate'))
                 : addKind === "department"
@@ -508,34 +508,34 @@ export default function ReferenceDataPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
-                        <th className="text-left py-4 px-6 font-semibold text-foreground">{t('department')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('actions')}</th>
+                        <th className="text-left py-4 px-4 font-semibold text-foreground">{t('department')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {isFetching ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={2}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={2}>
                             {t('loading')}
                           </td>
                         </tr>
                       ) : error ? (
                         <tr>
-                          <td className="py-6 px-6 text-destructive" colSpan={2}>
+                          <td className="py-4 px-4 text-destructive" colSpan={2}>
                             {error}
                           </td>
                         </tr>
                       ) : departments.length === 0 ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={2}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={2}>
                             {t('noDepartments')}
                           </td>
                         </tr>
                       ) : (
                         departments.map((dept) => (
                           <tr key={dept.departmentId} className="border-b border-border hover:bg-muted/30 transition-colors">
-                            <td className="py-4 px-6 text-foreground font-medium">{dept.departmentName}</td>
-                            <td className="py-4 px-6 text-right">
+                            <td className="py-4 px-4 text-foreground font-medium">{dept.departmentName}</td>
+                            <td className="py-4 px-4 text-right">
                               <div className="flex gap-2 justify-end">
                                 <Button
                                   size="sm"
@@ -572,36 +572,36 @@ export default function ReferenceDataPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
-                        <th className="text-left py-4 px-6 font-semibold text-foreground">{t('name')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('equipmentCount')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('actions')}</th>
+                        <th className="text-left py-4 px-4 font-semibold text-foreground">{t('name')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('equipmentCount')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {isFetching ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={3}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={3}>
                             {t('loading')}
                           </td>
                         </tr>
                       ) : error ? (
                         <tr>
-                          <td className="py-6 px-6 text-destructive" colSpan={3}>
+                          <td className="py-4 px-4 text-destructive" colSpan={3}>
                             {error}
                           </td>
                         </tr>
                       ) : categories.length === 0 ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={3}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={3}>
                             {t('noCategories')}
                           </td>
                         </tr>
                       ) : (
                         categories.map((cat) => (
                           <tr key={cat.categoryId} className="border-b border-border hover:bg-muted/30 transition-colors">
-                            <td className="py-4 px-6 text-foreground font-medium">{cat.name}</td>
-                            <td className="py-4 px-6 text-right text-muted-foreground">{categoryCounts.get(cat.categoryId) ?? 0}</td>
-                            <td className="py-4 px-6 text-right">
+                            <td className="py-4 px-4 text-foreground font-medium">{cat.name}</td>
+                            <td className="py-4 px-4 text-right text-muted-foreground">{categoryCounts.get(cat.categoryId) ?? 0}</td>
+                            <td className="py-4 px-4 text-right">
                               <div className="flex gap-2 justify-end">
                                 <Button
                                   size="sm"
@@ -637,36 +637,36 @@ export default function ReferenceDataPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
-                        <th className="text-left py-4 px-6 font-semibold text-foreground">{t('name')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('equipmentCount')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('actions')}</th>
+                        <th className="text-left py-4 px-4 font-semibold text-foreground">{t('name')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('equipmentCount')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {isFetching ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={3}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={3}>
                             {t('loading')}
                           </td>
                         </tr>
                       ) : error ? (
                         <tr>
-                          <td className="py-6 px-6 text-destructive" colSpan={3}>
+                          <td className="py-4 px-4 text-destructive" colSpan={3}>
                             {error}
                           </td>
                         </tr>
                       ) : models.length === 0 ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={3}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={3}>
                             {t('noModels')}
                           </td>
                         </tr>
                       ) : (
                         models.map((m) => (
                           <tr key={m.modelId} className="border-b border-border hover:bg-muted/30 transition-colors">
-                            <td className="py-4 px-6 text-foreground font-medium">{m.name}</td>
-                            <td className="py-4 px-6 text-right text-muted-foreground">{modelCounts.get(m.modelId) ?? 0}</td>
-                            <td className="py-4 px-6 text-right">
+                            <td className="py-4 px-4 text-foreground font-medium">{m.name}</td>
+                            <td className="py-4 px-4 text-right text-muted-foreground">{modelCounts.get(m.modelId) ?? 0}</td>
+                            <td className="py-4 px-4 text-right">
                               <div className="flex gap-2 justify-end">
                                 <Button
                                   size="sm"
@@ -710,43 +710,43 @@ export default function ReferenceDataPage() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/50">
-                        <th className="text-left py-4 px-6 font-semibold text-foreground">{t('name')}</th>
-                        <th className="text-left py-4 px-6 font-semibold text-foreground">{t('code')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('steps')}</th>
-                        <th className="text-right py-4 px-6 font-semibold text-foreground">{t('actions')}</th>
+                        <th className="text-left py-4 px-4 font-semibold text-foreground">{t('name')}</th>
+                        <th className="text-left py-4 px-4 font-semibold text-foreground">{t('code')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('steps')}</th>
+                        <th className="text-right py-4 px-4 font-semibold text-foreground">{t('actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {isFetching ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={4}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={4}>
                             {t('loading')}
                           </td>
                         </tr>
                       ) : error ? (
                         <tr>
-                          <td className="py-6 px-6 text-destructive" colSpan={4}>
+                          <td className="py-4 px-4 text-destructive" colSpan={4}>
                             {error}
                           </td>
                         </tr>
                       ) : templates.length === 0 ? (
                         <tr>
-                          <td className="py-6 px-6 text-muted-foreground" colSpan={4}>
+                          <td className="py-4 px-4 text-muted-foreground" colSpan={4}>
                             {t('noTemplates')}
                           </td>
                         </tr>
                       ) : (
                         templates.map((tpl) => (
                           <tr key={tpl.id} className="border-b border-border hover:bg-muted/30 transition-colors">
-                            <td className="py-4 px-6">
+                            <td className="py-4 px-4">
                               <div className="font-medium text-foreground">{tpl.name}</div>
                               {tpl.description && (
                                 <div className="text-xs text-muted-foreground line-clamp-1">{tpl.description}</div>
                               )}
                             </td>
-                            <td className="py-4 px-6 text-muted-foreground font-mono text-xs">{tpl.code}</td>
-                            <td className="py-4 px-6 text-right text-muted-foreground">{tpl.items?.length ?? 0}</td>
-                            <td className="py-4 px-6 text-right">
+                            <td className="py-4 px-4 text-muted-foreground font-mono text-xs">{tpl.code}</td>
+                            <td className="py-4 px-4 text-right text-muted-foreground">{tpl.items?.length ?? 0}</td>
+                            <td className="py-4 px-4 text-right">
                               <div className="flex gap-2 justify-end">
                                 <Button
                                   size="sm"

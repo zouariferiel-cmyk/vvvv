@@ -31,7 +31,7 @@ function KpiCard({label,sub,value,icon,trend,colorClass,bgClass,colorVar,bgColor
           <div className={cn("p-1.5 rounded",bgClass,colorClass)} style={{ backgroundColor: bgColorVar, color: colorVar }}>{icon}</div>
           <div className="min-w-0 flex-1">
             <p className="text-[9px] text-muted-foreground uppercase truncate">{label}</p>
-            <p className="text-lg font-bold">{value}</p>
+            <p className="text-base sm:text-lg font-bold">{value}</p>
           </div>
         </div>
         {isGood!==null&&<div className={cn("inline-flex items-center gap-1 mt-1.5 text-[9px] font-semibold px-1.5 py-0.5 rounded-full",isGood?"bg-emerald-50 text-emerald-700":"bg-rose-50 text-rose-700")}>{isGood?<TrendingUp className="h-2.5 w-2.5"/>:<TrendingDown className="h-2.5 w-2.5"/>}{Math.abs(trend).toFixed(1)}%</div>}

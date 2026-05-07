@@ -33,12 +33,12 @@ function KpiCard({ title, value, trend, icon, color, inverseTrend = false }: any
   
   return (
     <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
-      <CardContent className="p-6">
+      <CardContent className="p-4">
         <div className="flex items-center justify-between">
           <div className="space-y-2">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
             <div className="flex items-center gap-2">
-              <span className="text-3xl font-bold tracking-tight">{value}</span>
+              <span className="text-2xl sm:text-3xl font-bold tracking-tight">{value}</span>
               {trend !== undefined && (
                 <span className={cn(
                   "flex items-center text-xs font-medium px-2 py-1 rounded-full",
@@ -84,19 +84,19 @@ export default function FinancialDashboard() {
   ]
 
   if (isLoading) {
-    return <div className="p-8 text-center animate-pulse text-muted-foreground">{t('loadingFinancialReports')}</div>
+    return <div className="p-4 sm:p-6 text-center animate-pulse text-muted-foreground">{t('loadingFinancialReports')}</div>
   }
 
   return (
     <motion.div initial="initial" animate="animate" className="space-y-6 pb-12">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('financialOverview')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t('financialOverview')}</h1>
           <p className="text-muted-foreground">{t('budgetUtilizationROI')}</p>
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
         <KpiCard 
            title={t('ytdBudget')} 
            value={`$${(data?.ytdBudget || 2400000)/1000000}M`} 
@@ -128,11 +128,11 @@ export default function FinancialDashboard() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
          {/* Pie Chart */}
          <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader>
-            <CardTitle className="text-lg">{t('costDistribution')}</CardTitle>
+            <CardTitle className="text-base sm:text-lg">{t('costDistribution')}</CardTitle>
             <CardDescription>{t('ytdSpendingBreakdown')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px] flex items-center justify-center">
@@ -159,7 +159,7 @@ export default function FinancialDashboard() {
         {/* Bar Chart */}
         <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardHeader>
-            <CardTitle className="text-lg">{t('deptBudgetVsActual')}</CardTitle>
+            <CardTitle className="text-base sm:text-lg">{t('deptBudgetVsActual')}</CardTitle>
             <CardDescription>{t('budgetVarianceByDept')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[350px]">
@@ -183,7 +183,7 @@ export default function FinancialDashboard() {
 
       <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border mt-6">
         <CardHeader>
-          <CardTitle className="text-lg">{t('detailedBudgetSummary')}</CardTitle>
+          <CardTitle className="text-base sm:text-lg">{t('detailedBudgetSummary')}</CardTitle>
           <CardDescription>{t('deptBreakdownSavings')}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -191,10 +191,10 @@ export default function FinancialDashboard() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
-                    <th className="text-left py-4 px-6 font-semibold">{t('department')}</th>
-                    <th className="text-left py-4 px-6 font-semibold">{t('budget')}</th>
-                    <th className="text-left py-4 px-6 font-semibold">{t('actual')}</th>
-                    <th className="text-left py-4 px-6 font-semibold">{t('variance')}</th>
+                    <th className="text-left py-4 px-4 font-semibold">{t('department')}</th>
+                    <th className="text-left py-4 px-4 font-semibold">{t('budget')}</th>
+                    <th className="text-left py-4 px-4 font-semibold">{t('actual')}</th>
+                    <th className="text-left py-4 px-4 font-semibold">{t('variance')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -203,10 +203,10 @@ export default function FinancialDashboard() {
                     const isPositive = variance >= 0;
                     return (
                       <tr key={i} className="border-b border-border hover:bg-muted/30">
-                        <td className="py-4 px-6 font-medium">{dept.name}</td>
-                        <td className="py-4 px-6 text-muted-foreground">${dept.Budget}K</td>
-                        <td className="py-4 px-6 text-muted-foreground">${dept.Actual}K</td>
-                        <td className="py-4 px-6">
+                        <td className="py-4 px-4 font-medium">{dept.name}</td>
+                        <td className="py-4 px-4 text-muted-foreground">${dept.Budget}K</td>
+                        <td className="py-4 px-4 text-muted-foreground">${dept.Actual}K</td>
+                        <td className="py-4 px-4">
                            <span className={cn(
                              "px-2 py-1 rounded",
                              isPositive ? "text-emerald-700 bg-emerald-500/10" : "text-rose-700 bg-rose-500/10"

@@ -270,7 +270,7 @@ export default function AiPrioritizationPage() {
              <BrainCircuit className="h-8 w-8 text-primary" />
            </div>
            <div>
-             <h1 className="text-3xl font-bold tracking-tight text-foreground">
+             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
                {t("automaticPrioritization")}
              </h1>
              <p className="text-muted-foreground italic">
@@ -365,10 +365,10 @@ export default function AiPrioritizationPage() {
           <CardContent className="p-0">
             {suggestions.length === 0 ? (
               <div className="py-20 text-center">
-                <div className="bg-indigo-50 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-indigo-50 w-16 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Zap className="h-8 w-8 text-indigo-400" />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{t("noSuggestionsYet")}</h3>
+                <h3 className="text-base sm:text-lg font-semibold mb-2">{t("noSuggestionsYet")}</h3>
                 <p className="text-muted-foreground mb-6">
                   {t("noSuggestionsDesc")}
                 </p>

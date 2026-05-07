@@ -186,12 +186,12 @@ export default function FailureAnalysisPage() {
   }
 
   return (
-    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="flex-1 space-y-4 p-4 md:p-4 sm:p-6 pt-6" dir={isRTL ? "rtl" : "ltr"}>
       
       {/* Header */}
       <div className="flex items-center justify-between space-y-2">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             <Activity className="h-8 w-8 text-primary" />
             {t("failureAnalysis")}
           </h2>
@@ -348,17 +348,17 @@ export default function FailureAnalysisPage() {
         <CardContent>
           {reports.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-slate-500">
-              <Search className="h-16 w-16 text-slate-200 dark:text-slate-800 mb-4" />
-              <p className="text-lg font-semibold text-slate-400">{t("noPatternsDetected")}</p>
+              <Search className="h-12 w-16 text-slate-200 dark:text-slate-800 mb-4" />
+              <p className="text-base sm:text-lg font-semibold text-slate-400">{t("noPatternsDetected")}</p>
               <p className="text-sm mt-1 max-w-xs text-center">{t("noPatternsDesc")}</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {reports.map((report) => (
                 <div 
                   key={report.id} 
                   onClick={() => handleViewDetails(report.id)}
-                  className="group relative flex flex-col p-6 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/40 hover:shadow-xl hover:shadow-violet-500/5 hover:border-violet-200 dark:hover:border-violet-500/30 transition-all cursor-pointer overflow-hidden"
+                  className="group relative flex flex-col p-4 rounded-2xl border border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900/40 hover:shadow-xl hover:shadow-violet-500/5 hover:border-violet-200 dark:hover:border-violet-500/30 transition-all cursor-pointer overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <Badge className={cn("px-2 py-0.5 rounded-md font-bold text-[10px] tracking-tight", getSeverityColor(report.severity))} variant="secondary">
@@ -426,7 +426,7 @@ export default function FailureAnalysisPage() {
               </SheetHeader>
 
               <Tabs defaultValue="findings" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 h-12 bg-slate-100 dark:bg-slate-800/50 rounded-xl p-1">
+                <TabsList className="grid w-full grid-cols-2 h-10 bg-slate-100 dark:bg-slate-800/50 rounded-xl p-1">
                   <TabsTrigger value="findings" className="rounded-lg font-bold text-xs uppercase tracking-wider">{t("summary")}</TabsTrigger>
                   <TabsTrigger value="evidence" className="rounded-lg font-bold text-xs uppercase tracking-wider">{t("audit")}</TabsTrigger>
                 </TabsList>
@@ -444,12 +444,12 @@ export default function FailureAnalysisPage() {
                   <section className="grid grid-cols-2 gap-4">
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                       <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{t("totalCost")}</h4>
-                      <p className="text-xl font-black text-slate-900 dark:text-white">{formatCurrency(reportDetail.estimatedImpactCost)}</p>
+                      <p className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">{formatCurrency(reportDetail.estimatedImpactCost)}</p>
                       <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">{t("maintenance")}</p>
                     </div>
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                       <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2">{t("availabilityRate")}</h4>
-                      <p className="text-xl font-black text-rose-600">-{Math.round(reportDetail.summary.claimCount * 0.4)}%</p>
+                      <p className="text-lg sm:text-xl font-black text-rose-600">-{Math.round(reportDetail.summary.claimCount * 0.4)}%</p>
                       <p className="text-[10px] text-slate-400 font-bold mt-1 uppercase">{t("estimated")}</p>
                     </div>
                   </section>

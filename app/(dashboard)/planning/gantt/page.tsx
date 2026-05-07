@@ -147,7 +147,7 @@ export default function PlanningGanttPage() {
   if (isAuthLoading || (isLoading && isAuthenticated)) {
     return (
       <div className="space-y-6">
-        <Skeleton className="h-12 w-64" />
+        <Skeleton className="h-10 w-64" />
         <Card className="border-none bg-card/50 backdrop-blur-sm shadow-xl ring-1 ring-border">
           <CardContent className="h-[400px] flex items-center justify-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
@@ -161,7 +161,7 @@ export default function PlanningGanttPage() {
     <motion.div initial="initial" animate="animate" className="space-y-6">
       <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('ganttView')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t('ganttView')}</h1>
           <p className="text-muted-foreground mt-1">{t('visualizeTimelineAn')}</p>
         </div>
         

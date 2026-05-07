@@ -164,7 +164,7 @@ export function WorkflowTracker({ workflow }: WorkflowTrackerProps) {
                       </div>
                       {index < definition.length - 1 && (
                         <div
-                          className={`mt-2 w-0.5 h-16 transition-colors ${
+                          className={`mt-2 w-0.5 h-12 transition-colors ${
                             isCompleted
                               ? "bg-emerald-300"
                               : isActive

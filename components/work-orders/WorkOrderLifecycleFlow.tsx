@@ -221,7 +221,7 @@ function StageNode({ stage, state }: { stage: Stage; state: "done" | "active" | 
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
           className={`
-            relative h-12 w-12 md:h-14 md:w-14 rounded-full flex items-center justify-center border-[3px] transition-all duration-300 shadow-sm
+            relative h-10 w-12 md:h-10 md:w-14 rounded-full flex items-center justify-center border-[3px] transition-all duration-300 shadow-sm
             ${state === "upcoming" ? "bg-muted/30 border-border text-muted-foreground" : ""}
           `}
           style={{

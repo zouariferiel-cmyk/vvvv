@@ -217,7 +217,7 @@ export default function RolesPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t('roleManagement')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('roleManagement')}</h1>
           <p className="text-muted-foreground">{t('configureSystemRoles')}</p>
         </div>
         <Button onClick={() => setCreateOpen(true)}>
@@ -271,7 +271,7 @@ export default function RolesPage() {
         {isFetching ? (
           <motion.div variants={fadeInUp}>
             <Card>
-              <CardContent className="py-6 text-muted-foreground">
+              <CardContent className="py-4 text-muted-foreground">
                 {t('loading')}
               </CardContent>
             </Card>
@@ -279,13 +279,13 @@ export default function RolesPage() {
         ) : error ? (
           <motion.div variants={fadeInUp}>
             <Card>
-              <CardContent className="py-6 text-destructive">{error}</CardContent>
+              <CardContent className="py-4 text-destructive">{error}</CardContent>
             </Card>
           </motion.div>
         ) : roles.length === 0 ? (
           <motion.div variants={fadeInUp}>
             <Card>
-              <CardContent className="py-6 text-muted-foreground">
+              <CardContent className="py-4 text-muted-foreground">
                 {t('noRoles')}
               </CardContent>
             </Card>
@@ -297,7 +297,7 @@ export default function RolesPage() {
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="space-y-1">
-                    <CardTitle className="text-lg">
+                    <CardTitle className="text-base sm:text-lg">
                       {t(role.roleName.toLowerCase() + '_role') || role.roleName}
                     </CardTitle>
                     <CardDescription>

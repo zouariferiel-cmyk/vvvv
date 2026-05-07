@@ -248,7 +248,7 @@ export default function TasksPage() {
   if (!isAuthenticated) return null
 
   return (
-    <div className="flex-1 space-y-4 p-4 md:p-8 pt-6" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="flex-1 space-y-4 p-4 md:p-4 sm:p-6 pt-6" dir={isRTL ? "rtl" : "ltr"}>
       {/* Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
@@ -485,7 +485,7 @@ export default function TasksPage() {
       </div>
 
       {/* Task Hub Integration */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid gap-3 sm:gap-4 lg:grid-cols-12">
         <div className="lg:col-span-12">
            <TaskExecutionHub 
              tasks={filteredTasks} 

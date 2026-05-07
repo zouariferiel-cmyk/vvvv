@@ -409,7 +409,7 @@ export default function ClaimDetailsPage() {
             </Button>
           </Link>
           <div className={isRTL ? "text-right" : ""}>
-            <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+            <h1 className="text-2xl font-bold text-foreground sm:text-2xl sm:text-3xl">
               {t('claimDetails')}
             </h1>
             <p className="text-muted-foreground font-mono">
@@ -635,9 +635,9 @@ export default function ClaimDetailsPage() {
               )}
             </div>
           </CardHeader>
-          <CardContent className="p-6">
+          <CardContent className="p-4">
             {suggestion ? (
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div className={isRTL ? "text-right" : ""}>
@@ -649,7 +649,7 @@ export default function ClaimDetailsPage() {
                     <div className={isRTL ? "text-right" : ""}>
                       <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold mb-1">{t('aiScore')}</p>
                       <div className={cn("flex items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
-                        <span className="text-xl font-bold">{suggestion.score}</span>
+                        <span className="text-lg sm:text-xl font-bold">{suggestion.score}</span>
                         <span className="text-xs text-muted-foreground">/ 100</span>
                       </div>
                     </div>
@@ -716,8 +716,8 @@ export default function ClaimDetailsPage() {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-6">
-                <div className="bg-indigo-50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="text-center py-4">
+                <div className="bg-indigo-50 w-12 h-10 rounded-full flex items-center justify-center mx-auto mb-3">
                   <Zap className="h-6 w-6 text-indigo-400" />
                 </div>
                 <p className="text-sm text-muted-foreground">{t('noAISuggestionYet')}</p>

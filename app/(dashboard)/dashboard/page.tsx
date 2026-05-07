@@ -483,7 +483,7 @@ function KpiCard({ label, value, icon, color, bg, isRTL }: any) {
         <div className={cn("flex items-center justify-between gap-2", isRTL ? "flex-row-reverse" : "")}>
           <div className={cn("min-w-0", isRTL ? "text-right" : "")}>
             <p className="text-[9px] font-medium text-muted-foreground uppercase tracking-wider truncate">{label}</p>
-            <p className="text-lg font-bold tracking-tight text-foreground mt-0.5">{value ?? '—'}</p>
+            <p className="text-base sm:text-lg font-bold tracking-tight text-foreground mt-0.5">{value ?? '—'}</p>
           </div>
           <div className={cn("p-2 rounded-xl shrink-0", bg)}>{icon}</div>
         </div>

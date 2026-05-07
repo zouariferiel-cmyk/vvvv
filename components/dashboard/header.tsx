@@ -166,7 +166,7 @@ export function DashboardHeader() {
 
   return (
     <header 
-      className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-border/40 bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
+      className="sticky top-0 z-30 flex h-10 items-center justify-between border-b border-border/40 bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Search */}
@@ -273,13 +273,13 @@ export function DashboardHeader() {
                     )}
 
                     {Object.values(searchResults).every(arr => arr.length === 0) && !isSearching && (
-                      <div className="py-6 text-center text-muted-foreground text-[10px]">
+                      <div className="py-4 text-center text-muted-foreground text-[10px]">
                         {t('noResultsFor')} &quot;{searchQuery}&quot;
                       </div>
                     )}
 
                     {isSearching && (
-                      <div className="py-6 text-center animate-pulse text-primary text-[10px] font-medium">
+                      <div className="py-4 text-center animate-pulse text-primary text-[10px] font-medium">
                         {t('searching')}
                       </div>
                     )}
@@ -369,7 +369,7 @@ export function DashboardHeader() {
             <ScrollArea className="h-48">
               <div className="flex flex-col">
                 {notifications.length === 0 ? (
-                  <div className="py-6 text-center text-xs text-muted-foreground">
+                  <div className="py-4 text-center text-xs text-muted-foreground">
                     {t('allCaughtUp')}
                   </div>
                 ) : (

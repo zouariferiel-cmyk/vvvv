@@ -132,7 +132,7 @@ export default function RegulatoryPlansPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
             <ShieldCheck className="h-8 w-8 text-primary" />
             {t('regulatoryPlans')}
           </h1>
@@ -243,8 +243,8 @@ export default function RegulatoryPlansPage() {
               </div>
             ) : filteredPlans.length === 0 ? (
               <div className="py-20 text-center">
-                <Info className="h-12 w-12 text-muted-foreground/30 mx-auto mb-4" />
-                <h3 className="text-lg font-bold">{t('noPlansFound')}</h3>
+                <Info className="h-10 w-12 text-muted-foreground/30 mx-auto mb-4" />
+                <h3 className="text-base sm:text-lg font-bold">{t('noPlansFound')}</h3>
                 <p className="text-muted-foreground text-sm">{t('tryAdjustingYourSear')}</p>
               </div>
             ) : (

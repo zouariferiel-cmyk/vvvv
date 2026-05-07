@@ -226,12 +226,12 @@ export default function TaskDetailPage() {
   }
 
   return (
-    <div className="space-y-6" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="space-y-4" dir={isRTL ? "rtl" : "ltr"}>
       {/* TOP HEADER: BREADCRUMBS & TITLE & TIMER */}
-      <div className={cn("flex items-start justify-between", isRTL && "flex-row-reverse")}>
-        <div className="space-y-4">
+      <div className={cn("flex flex-col lg:flex-row lg:items-start justify-between gap-4", isRTL && "lg:flex-row-reverse")}>
+        <div className="space-y-3 lg:space-y-4">
           <Breadcrumb>
-            <BreadcrumbList>
+            <BreadcrumbList className="flex-wrap">
               <BreadcrumbItem>
                 <BreadcrumbLink href="/tasks" className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('taskCenter')}</BreadcrumbLink>
               </BreadcrumbItem>
@@ -239,91 +239,96 @@ export default function TaskDetailPage() {
                 {isRTL ? <ArrowLeft className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
               </BreadcrumbSeparator>
               <BreadcrumbItem>
-                <BreadcrumbLink href={`/work-orders/${task.woId}`} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{t('workOrder')} #{task.woId}</BreadcrumbLink>
+                <BreadcrumbLink href={`/work-orders/${task.woId}`} className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground whitespace-nowrap">{t('workOrder')} #{task.woId}</BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator>
                  {isRTL ? <ArrowLeft className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
               </BreadcrumbSeparator>
               <BreadcrumbItem>
-                <BreadcrumbPage className="text-[10px] font-bold uppercase tracking-widest text-foreground">{task.title || task.description}</BreadcrumbPage>
+                <BreadcrumbPage className="text-[10px] font-bold uppercase tracking-widest text-foreground line-clamp-1 break-all">{task.title || task.description}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
-          <div className="space-y-1">
-            <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
-              <h1 className="text-3xl font-black text-foreground">{task.title || task.description}</h1>
+          <div className="space-y-1.5">
+            <div className={cn("flex flex-wrap items-center gap-2", isRTL && "flex-row-reverse")}>
+              <h1 className="text-lg sm:text-xl sm:text-2xl lg:text-2xl sm:text-3xl font-black text-foreground">{task.title || task.description}</h1>
               <Badge variant="outline" className="bg-muted text-[10px] font-bold uppercase tracking-widest border-none">{t('toDo')}</Badge>
             </div>
-            <div className={cn("flex items-center gap-4 text-[10px] font-bold text-muted-foreground uppercase tracking-widest", isRTL && "flex-row-reverse")}>
-              <span className="flex items-center gap-1.5"><User className="h-3.5 w-3.5" />{task.assignedToName || t('unassigned')}</span>
-              <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{task.dueDate ? format(new Date(task.dueDate), 'MMM d, yyyy') : '--'}</span>
-              <span className="flex items-center gap-1.5"><Wrench className="h-3.5 w-3.5" />{t('priorityPriority', { priority: t(task.priority?.toLowerCase() || 'medium') })}</span>
+            <div className={cn("flex flex-wrap items-center gap-2 lg:gap-4 text-[9px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-widest", isRTL && "flex-row-reverse")}>
+              <span className="flex items-center gap-1"><User className="h-3 w-3 sm:h-3.5 sm:w-3.5" />{task.assignedToName || t('unassigned')}</span>
+              <span className="flex items-center gap-1"><Calendar className="h-3 w-3 sm:h-3.5 sm:w-3.5" />{task.dueDate ? format(new Date(task.dueDate), 'MMM d, yyyy') : '--'}</span>
+              <span className="flex items-center gap-1"><Wrench className="h-3 w-3 sm:h-3.5 sm:w-3.5" />{t('priorityPriority', { priority: t(task.priority?.toLowerCase() || 'medium') })}</span>
               {task.isAdHoc && <Badge variant="secondary" className="bg-primary/10 text-primary border-none text-[8px] font-black uppercase">{t('adHoc')}</Badge>}
             </div>
           </div>
         </div>
 
-        {/* TIMER CARD (Top Right) */}
-        <Card className="w-64 bg-muted/30 border-border/60 shadow-sm">
+        {/* TIMER CARD (Top Right / Bottom Mobile) */}
+        <Card className="w-full lg:w-64 bg-muted/30 border-border/60 shadow-sm shrink-0">
           <CardContent className="p-3 flex items-center justify-between">
             <div className={cn("flex flex-col", isRTL && "text-right")}>
               <span className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground">{t('activeTimer')}</span>
-              <span className="text-3xl font-black font-mono leading-none">{fmt(elapsedSeconds)}</span>
+              <span className="text-2xl sm:text-2xl sm:text-3xl font-black font-mono leading-none">{fmt(elapsedSeconds)}</span>
             </div>
             <Button 
               variant="ghost" 
               size="icon" 
-              className={cn("h-10 w-10 rounded-full border border-border bg-background shadow-sm", isInProgress && "text-blue-600 animate-pulse")}
+              className={cn("h-8 w-8 sm:h-10 sm:w-10 rounded-full border border-border bg-background shadow-sm", isInProgress && "text-blue-600 animate-pulse")}
               onClick={() => handleStatus(isInProgress ? 'TODO' : 'IN_PROGRESS')}
               disabled={isSaving}
             >
-              {isInProgress ? <PauseCircle className="h-5 w-5" /> : <Play className={cn("h-5 w-5", isRTL && "rotate-180")} />}
+              {isInProgress ? <PauseCircle className="h-4 w-4 sm:h-5 sm:w-5" /> : <Play className={cn("h-4 w-4 sm:h-5 sm:w-5", isRTL && "rotate-180")} />}
             </Button>
           </CardContent>
         </Card>
       </div>
 
       {/* KPI GRID: 5 Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
         {[
-          { label: t('progress'), value: `${Math.round(task.progress || 0)}%`, sub: '' },
-          { label: t('estDuration'), value: task.estimatedDuration || '0', sub: t('hrs') },
-          { label: t('checklist'), value: `${task.subTasks?.filter(s => s.isCompleted).length ?? 0} / ${task.subTasks?.length ?? 0}`, sub: '' },
-          { label: t('priority'), value: t(task.priority?.toLowerCase() || 'medium'), sub: '' },
-          { label: t('type'), value: task.isAdHoc ? t('adHoc') : t('standard'), sub: '' },
+          { label: t('progress'), value: `${Math.round(task.progress || 0)}%`, sub: '', icon: Activity, color: 'text-blue-500' },
+          { label: t('estDuration'), value: task.estimatedDuration || '0', sub: t('hrs'), icon: Clock, color: 'text-emerald-500' },
+          { label: t('checklist'), value: `${task.subTasks?.filter(s => s.isCompleted).length ?? 0} / ${task.subTasks?.length ?? 0}`, sub: '', icon: CheckSquare, color: 'text-slate-500' },
+          { label: t('priority'), value: t(task.priority?.toLowerCase() || 'medium'), sub: '', icon: AlertTriangle, color: 'text-rose-500' },
+          { label: t('type'), value: task.isAdHoc ? t('adHoc') : t('standard'), sub: '', icon: Briefcase, color: 'text-emerald-600' },
         ].map((kpi, i) => (
-          <Card key={i} className="bg-card border-border shadow-sm">
-            <CardContent className={cn("p-4 space-y-1", isRTL && "text-right")}>
-              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{kpi.label}</p>
-              <p className="text-2xl font-black text-foreground">
-                {kpi.value} {kpi.sub && <span className="text-xs font-bold text-muted-foreground">{kpi.sub}</span>}
-              </p>
+          <Card key={i} className={cn("bg-card border-border shadow-sm hover:shadow-md transition-shadow", i === 4 && "col-span-2 md:col-span-1")}>
+            <CardContent className={cn("p-2 sm:p-3 flex items-center gap-2 sm:gap-3", isRTL && "flex-row-reverse")}>
+              <div className={cn("rounded-full p-1.5 sm:p-2 bg-muted/50 shrink-0", kpi.color)}>
+                <kpi.icon className="h-4 w-4 sm:h-5 sm:w-5" />
+              </div>
+              <div className={cn("space-y-0.5 min-w-0", isRTL && "text-right")}>
+                <p className="text-[9px] sm:text-[10px] font-bold text-muted-foreground uppercase tracking-widest truncate">{kpi.label}</p>
+                <p className="text-base sm:text-lg sm:text-xl font-black text-foreground leading-none truncate">
+                  {kpi.value} {kpi.sub && <span className="text-[9px] sm:text-[10px] font-bold text-muted-foreground uppercase">{kpi.sub}</span>}
+                </p>
+              </div>
             </CardContent>
           </Card>
         ))}
       </div>
 
       {/* ACTIONS ROW */}
-      <div className={cn("flex items-center justify-between py-2", isRTL && "flex-row-reverse")}>
-        <div className={cn("flex items-center gap-3", isRTL && "flex-row-reverse")}>
+      <div className={cn("flex flex-col sm:flex-row sm:items-center justify-between py-2 gap-3", isRTL && "sm:flex-row-reverse")}>
+        <div className={cn("flex flex-wrap items-center gap-2 w-full sm:w-auto", isRTL && "sm:flex-row-reverse")}>
           {!isDone && (
             <>
               {!isInProgress ? (
                 <Button 
                   onClick={() => handleStatus('IN_PROGRESS')} 
                   disabled={isSaving}
-                  className="h-11 px-6 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[10px] tracking-widest rounded-xl gap-2 shadow-lg shadow-primary/20 transition-all"
+                  className="flex-1 sm:flex-none h-10 px-3 sm:px-5 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[10px] tracking-widest rounded-lg gap-1 sm:gap-2 shadow-sm transition-all"
                 >
-                  <Play className={cn("h-4 w-4 fill-current", isRTL && "rotate-180")} /> {t('startTimer')}
+                  <Play className={cn("h-3.5 w-3.5 sm:h-4 sm:w-4 fill-current", isRTL && "rotate-180")} /> {t('startTimer')}
                 </Button>
               ) : (
                 <Button 
                   onClick={() => handleStatus('TODO')} 
                   disabled={isSaving}
-                  className="h-11 px-6 bg-amber-600 hover:bg-amber-700 text-white font-black uppercase text-[10px] tracking-widest rounded-xl gap-2 shadow-lg shadow-amber-600/20"
+                  className="flex-1 sm:flex-none h-10 px-3 sm:px-5 bg-amber-600 hover:bg-amber-700 text-white font-black uppercase text-[10px] tracking-widest rounded-lg gap-1 sm:gap-2 shadow-sm"
                 >
-                  <PauseCircle className="h-4 w-4" /> {t('stopTimer')}
+                  <PauseCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('stopTimer')}
                 </Button>
               )}
               
@@ -331,9 +336,9 @@ export default function TaskDetailPage() {
                 variant="outline" 
                 onClick={() => handleStatus('BLOCKED')} 
                 disabled={isSaving}
-                className="h-11 px-6 border-destructive/20 text-destructive hover:bg-destructive/5 hover:border-destructive/30 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2"
+                className="flex-1 sm:flex-none h-10 px-3 sm:px-5 border-destructive/20 text-destructive hover:bg-destructive/5 hover:border-destructive/30 rounded-lg font-black uppercase text-[10px] tracking-widest gap-1 sm:gap-2"
               >
-                <AlertCircle className="h-4 w-4" /> {t('block')}
+                <AlertCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('block')}
               </Button>
 
               {isManager && (
@@ -341,10 +346,10 @@ export default function TaskDetailPage() {
                   variant="outline" 
                   onClick={() => handleDirectReplan()} 
                   disabled={isSaving}
-                  className="h-11 px-6 border-primary/20 text-primary hover:bg-primary/5 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2"
+                  className="flex-1 sm:flex-none h-10 px-3 sm:px-5 border-primary/20 text-primary hover:bg-primary/5 rounded-lg font-black uppercase text-[10px] tracking-widest gap-1 sm:gap-2"
                   title={t('replanTaskDesc')}
                 >
-                  <History className="h-4 w-4" /> {t('replanTask')}
+                  <History className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('replanTask')}
                 </Button>
               )}
 
@@ -353,10 +358,10 @@ export default function TaskDetailPage() {
                   variant="outline" 
                   onClick={() => handleReplanRequest(blockedReason || "Technical constraint")} 
                   disabled={isSaving}
-                  className="h-11 px-6 border-amber-500 text-amber-600 hover:bg-amber-50 rounded-xl font-black uppercase text-[10px] tracking-widest gap-2"
+                  className="flex-1 sm:flex-none h-10 px-3 sm:px-5 border-amber-500 text-amber-600 hover:bg-amber-50 rounded-lg font-black uppercase text-[10px] tracking-widest gap-1 sm:gap-2"
                   title={t('requestReplanDesc')}
                 >
-                  <AlertTriangle className="h-4 w-4" /> {t('replanRequest')}
+                  <AlertTriangle className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('replanRequest')}
                 </Button>
               )}
             </>
@@ -366,27 +371,27 @@ export default function TaskDetailPage() {
           <Button 
             onClick={() => handleStatus('DONE')} 
             disabled={isSaving}
-            className="h-11 px-8 bg-success hover:bg-success/90 text-success-foreground font-black uppercase text-[10px] tracking-widest rounded-xl gap-2 shadow-lg shadow-success/10"
+            className="w-full sm:w-auto h-10 px-4 sm:px-4 bg-success hover:bg-success/90 text-success-foreground font-black uppercase text-[10px] tracking-widest rounded-lg gap-1 sm:gap-2 shadow-sm"
           >
-            <CheckCircle2 className="h-4 w-4" /> {t('markComplete')}
+            <CheckCircle2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> {t('markComplete')}
           </Button>
         )}
       </div>
 
       {/* MIDDLE SECTION: INSTRUCTIONS & CHECKLIST (2/3) vs OBSERVATIONS (1/3) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="lg:col-span-2 space-y-4">
           <Card className="bg-card border-border shadow-sm">
-            <CardHeader className="pb-2">
+            <CardHeader className="pb-2 p-4">
               <CardDescription className={cn("text-[10px] font-bold uppercase tracking-widest text-muted-foreground", isRTL && "text-right")}>{t('taskInstructions')}</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-4 pt-0">
               <p className={cn("text-sm text-foreground leading-relaxed", isRTL && "text-right")}>{task.description || t('noInstructionsProvided')}</p>
             </CardContent>
           </Card>
 
           <Card className="bg-card border-border shadow-sm overflow-hidden">
-            <CardHeader className="pb-4 bg-muted/30 border-b border-border/40">
+            <CardHeader className="pb-3 p-4 bg-muted/30 border-b border-border/40">
               <div className={cn("flex items-center justify-between", isRTL && "flex-row-reverse")}>
                 <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
                   <Wrench className="h-4 w-4 text-primary" />
@@ -397,132 +402,134 @@ export default function TaskDetailPage() {
                 </Badge>
               </div>
             </CardHeader>
-            <CardContent className="p-12 text-center">
+            <CardContent className="p-4 sm:p-6 text-center">
                <p className="text-sm text-muted-foreground italic">{t('noChecklistDefined')}</p>
+            </CardContent>
+          </Card>
+
+          {/* EXECUTION PROOF */}
+          <Card className="bg-card border-border shadow-sm">
+            <CardHeader className="pb-3 p-4 border-b border-border/40">
+              <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
+                <Camera className="h-4 w-4 text-primary" />
+                <CardTitle className="text-xs uppercase tracking-widest font-black text-foreground">{t('executionProof')}</CardTitle>
+              </div>
+            </CardHeader>
+            <CardContent className="p-4">
+              <div className="grid grid-cols-2 gap-4">
+                {(['BEFORE', 'AFTER'] as const).map(type => {
+                  const photo = getPhotoForType(type)
+                  return (
+                    <div key={type} className="space-y-2">
+                      <p className={cn("text-[9px] font-black uppercase tracking-widest text-muted-foreground", isRTL && "text-right")}>{type === 'BEFORE' ? t('preExecution') : t('postExecution')}</p>
+                      <div 
+                        className="aspect-[16/9] rounded-xl border border-dashed border-border/60 bg-muted/10 flex flex-col items-center justify-center gap-2 transition-all hover:bg-muted/20 group cursor-pointer relative overflow-hidden"
+                        onClick={() => {
+                          if (photo) {
+                            setPreviewImage({ 
+                              url: `/tasks/${task.taskId}/photos/${photo.photoId}/download`, 
+                              title: `${type === 'BEFORE' ? t('preExecution') : t('postExecution')}` 
+                            })
+                          }
+                        }}
+                      >
+                        {photo ? (
+                          <>
+                            <AuthenticatedImage 
+                              path={`/tasks/${task.taskId}/photos/${photo.photoId}/download`}
+                              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
+                            />
+                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                              <Button 
+                                variant="destructive" 
+                                size="icon" 
+                                className="h-8 w-8 rounded-full"
+                                onClick={(e) => {
+                                  e.stopPropagation()
+                                  handlePhotoDelete(photo.photoId)
+                                }}
+                                disabled={isUploading}
+                              >
+                                <XCircle className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="h-10 w-10 rounded-full bg-background/80 shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                              {isUploading ? (
+                                <div className="h-4 w-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                              ) : (
+                                <Camera className="h-4 w-4 text-muted-foreground/50" />
+                              )}
+                            </div>
+                            <p className="text-[10px] font-bold text-muted-foreground">{isUploading ? t('uploading') : t('clickToUploadProof')}</p>
+                            <input 
+                              type="file" 
+                              className="absolute inset-0 opacity-0 cursor-pointer disabled:cursor-not-allowed" 
+                              onChange={e => handlePhotoUpload(e, type)} 
+                              accept="image/*" 
+                              disabled={isUploading || isDone}
+                            />
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </CardContent>
           </Card>
         </div>
 
         <div>
-          <Card className="bg-card border-border shadow-sm">
-            <CardHeader className="pb-4 border-b border-border/40">
+          <Card className="bg-card border-border shadow-sm h-full">
+            <CardHeader className="pb-3 p-4 border-b border-border/40">
               <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
                 <FileText className="h-4 w-4 text-primary" />
                 <CardTitle className="text-xs uppercase tracking-widest font-black text-foreground">{t('fieldObservations')}</CardTitle>
               </div>
             </CardHeader>
-            <CardContent className="p-4 space-y-6">
-              <div className="space-y-2">
+            <CardContent className="p-4 space-y-4">
+              <div className="space-y-1.5">
                 <Label className={cn("text-[10px] font-black uppercase tracking-widest text-muted-foreground block", isRTL && "text-right")}>{t('blockingFactor')}</Label>
-                <Input value={blockedReason} onChange={e => setBlockedReason(e.target.value)} placeholder={t('noObstaclesReported')} className={cn("bg-muted/20 border-border rounded-xl h-12 text-sm", isRTL && "text-right")} />
+                <Input value={blockedReason} onChange={e => setBlockedReason(e.target.value)} placeholder={t('noObstaclesReported')} className={cn("bg-muted/20 border-border rounded-lg h-10 text-xs", isRTL && "text-right")} />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5 flex-1 flex flex-col">
                 <Label className={cn("text-[10px] font-black uppercase tracking-widest text-muted-foreground block", isRTL && "text-right")}>{t('technicalNotes')}</Label>
                 <textarea 
-                  className={cn("w-full min-h-[200px] bg-muted/20 border border-border rounded-xl p-4 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20", isRTL && "text-right")}
+                  className={cn("w-full min-h-[160px] bg-muted/20 border border-border rounded-lg p-3 text-xs focus:outline-none focus:ring-1 focus:ring-primary/20 flex-1", isRTL && "text-right")}
                   placeholder={t('describeFindings')}
                   value={notes}
                   onChange={e => setNotes(e.target.value)}
                 />
               </div>
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <Label className={cn("text-[10px] font-black uppercase tracking-widest text-muted-foreground block", isRTL && "text-right")}>{t('durationOverride')}</Label>
                 <div className="relative">
-                  <Input value={actualDuration} onChange={e => setActualDuration(e.target.value)} placeholder={t('actualHrs')} className={cn("bg-muted/20 border-border rounded-xl h-12 text-sm font-bold", isRTL ? "pl-12 text-right" : "pr-12")} />
-                  <span className={cn("absolute top-1/2 -translate-y-1/2 text-[10px] font-black text-primary", isRTL ? "left-4" : "right-4")}>{t('hrs')}</span>
+                  <Input value={actualDuration} onChange={e => setActualDuration(e.target.value)} placeholder={t('actualHrs')} className={cn("bg-muted/20 border-border rounded-lg h-10 text-xs font-bold", isRTL ? "pl-10 text-right" : "pr-10")} />
+                  <span className={cn("absolute top-1/2 -translate-y-1/2 text-[10px] font-black text-primary", isRTL ? "left-3" : "right-3")}>{t('hrs')}</span>
                 </div>
               </div>
-              <Button onClick={handleSave} className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[10px] tracking-widest rounded-xl gap-2 shadow-lg shadow-primary/10">
-                <Save className="h-4 w-4" /> {t('commitRecord')}
+              <Button onClick={handleSave} className="w-full h-10 mt-2 bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase text-[10px] tracking-widest rounded-lg gap-2 shadow-sm">
+                <Save className="h-3.5 w-3.5" /> {t('commitRecord')}
               </Button>
             </CardContent>
           </Card>
         </div>
       </div>
 
-      {/* LOWER SECTION: EXECUTION PROOF */}
-      <Card className="bg-card border-border shadow-sm">
-        <CardHeader className="pb-4 border-b border-border/40">
-          <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
-            <Camera className="h-4 w-4 text-primary" />
-            <CardTitle className="text-xs uppercase tracking-widest font-black text-foreground">{t('executionProof')}</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent className="p-6">
-          <div className="grid grid-cols-2 gap-6">
-            {(['BEFORE', 'AFTER'] as const).map(type => {
-              const photo = getPhotoForType(type)
-              return (
-                <div key={type} className="space-y-3">
-                  <p className={cn("text-[10px] font-black uppercase tracking-widest text-muted-foreground", isRTL && "text-right")}>{type === 'BEFORE' ? t('preExecution') : t('postExecution')}</p>
-                  <div 
-                    className="aspect-[21/9] rounded-2xl border-2 border-dashed border-border bg-muted/10 flex flex-col items-center justify-center gap-3 transition-all hover:bg-muted/20 group cursor-pointer relative overflow-hidden"
-                    onClick={() => {
-                      if (photo) {
-                        setPreviewImage({ 
-                          url: `/tasks/${task.taskId}/photos/${photo.photoId}/download`, 
-                          title: `${type === 'BEFORE' ? t('preExecution') : t('postExecution')}` 
-                        })
-                      }
-                    }}
-                  >
-                    {photo ? (
-                      <>
-                        <AuthenticatedImage 
-                          path={`/tasks/${task.taskId}/photos/${photo.photoId}/download`}
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
-                        />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
-                          <Button 
-                            variant="destructive" 
-                            size="icon" 
-                            className="h-10 w-10 rounded-full"
-                            onClick={(e) => {
-                              e.stopPropagation()
-                              handlePhotoDelete(photo.photoId)
-                            }}
-                            disabled={isUploading}
-                          >
-                            <XCircle className="h-5 w-5" />
-                          </Button>
-                        </div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="h-12 w-12 rounded-full bg-background shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
-                          {isUploading ? (
-                            <div className="h-6 w-6 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                          ) : (
-                            <Camera className="h-6 w-6 text-muted-foreground/40" />
-                          )}
-                        </div>
-                        <p className="text-xs font-bold text-muted-foreground">{isUploading ? t('uploading') : t('clickToUploadProof')}</p>
-                        <input 
-                          type="file" 
-                          className="absolute inset-0 opacity-0 cursor-pointer disabled:cursor-not-allowed" 
-                          onChange={e => handlePhotoUpload(e, type)} 
-                          accept="image/*" 
-                          disabled={isUploading || isDone}
-                        />
-                      </>
-                    )}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </CardContent>
-      </Card>
+
 
       {/* BOTTOM SECTION: ACTIVITY LOG */}
       <Card className="bg-card border-border shadow-sm">
-        <CardHeader className="pb-4 border-b border-border/40">
+        <CardHeader className="pb-3 p-4 border-b border-border/40">
           <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
             <History className="h-4 w-4 text-primary" />
             <CardTitle className="text-xs uppercase tracking-widest font-black text-foreground">{t('activityLog')}</CardTitle>
           </div>
         </CardHeader>
-        <CardContent className="p-6">
+        <CardContent className="p-4">
            <TaskTimeline logs={task.auditLogs || []} />
         </CardContent>
       </Card>

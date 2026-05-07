@@ -225,13 +225,13 @@ export default function ProfilePage() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 p-8"
+        className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 p-4 sm:p-6"
       >
         <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
-        <div className="relative flex flex-col items-center gap-6 sm:flex-row">
+        <div className="relative flex flex-col items-center gap-3 sm:gap-4 sm:flex-row">
           <div className="relative">
             <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm">
-              <User className="h-12 w-12 text-primary-foreground" />
+              <User className="h-10 w-12 text-primary-foreground" />
             </div>
             <button
               type="button"
@@ -292,7 +292,7 @@ export default function ProfilePage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="firstName">{t('firstName')}</Label>
                   <Input id="firstName" value={firstName} onChange={(e) => setFirstName(e.target.value)} />
@@ -315,7 +315,7 @@ export default function ProfilePage() {
                   />
                 </div>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="phone">{t('phone')}</Label>
                   <div className="relative">

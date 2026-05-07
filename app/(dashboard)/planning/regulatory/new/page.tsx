@@ -149,19 +149,19 @@ export default function NewRegulatoryPlanPage() {
         <Button 
             onClick={handleSubmit} 
             disabled={isLoading}
-            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 rounded-xl px-6"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 rounded-xl px-4"
         >
           {isLoading ? <Clock className="h-4 w-4 animate-spin mr-2" /> : <Save className="h-4 w-4 mr-2" />}
           {t('savePlan')}
         </Button>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid gap-6 md:grid-cols-3">
+      <form onSubmit={handleSubmit} className="grid gap-3 sm:gap-4 md:grid-cols-3">
         {/* Basic Information */}
         <motion.div variants={fadeInUp} initial="initial" animate="animate" className="md:col-span-2 space-y-6">
           <Card className="border-border bg-card/40 backdrop-blur-sm rounded-2xl shadow-xl">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                 <ShieldCheck className="h-5 w-5 text-primary" />
                 {t('generalInformation')}
               </CardTitle>
@@ -220,7 +220,7 @@ export default function NewRegulatoryPlanPage() {
           {/* Checklist Template */}
           <Card className="border-border bg-card/40 backdrop-blur-sm rounded-2xl shadow-xl">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
                 <ListTodo className="h-5 w-5 text-indigo-500" />
                 {t('checklistTemplate')}
               </CardTitle>
@@ -228,7 +228,7 @@ export default function NewRegulatoryPlanPage() {
                 <Plus className="h-4 w-4 mr-1" /> {t('addStep')}
               </Button>
             </CardHeader>
-            <CardDescription className="px-6 mb-2">
+            <CardDescription className="px-4 mb-2">
                 {t('definedStepsDesc')}
             </CardDescription>
             <CardContent className="space-y-3">

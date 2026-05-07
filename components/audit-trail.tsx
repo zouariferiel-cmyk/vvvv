@@ -98,7 +98,7 @@ export function AuditTrail({
         <CardContent>
           {entries.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <FileText className="h-12 w-12 text-muted-foreground/30 mb-4" />
+              <FileText className="h-10 w-12 text-muted-foreground/30 mb-4" />
               <p className="text-muted-foreground">{t('noAuditEntries')}</p>
             </div>
           ) : (

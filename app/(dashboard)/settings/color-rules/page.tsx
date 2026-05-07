@@ -142,7 +142,7 @@ export default function ColorRulesPage() {
     <div className="space-y-6 max-w-6xl mx-auto pb-10" dir={isRTL ? "rtl" : "ltr"}>
       <div className={cn("flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4", isRTL && "sm:flex-row-reverse")}>
         <div className={isRTL ? "text-right" : ""}>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('colorRules')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t('colorRules')}</h1>
           <p className="text-muted-foreground mt-1">{t('colorRulesDescription') || "Manage global system colors for statuses, notifications, and indicators."}</p>
         </div>
         <div className={cn("flex items-center gap-3", isRTL && "flex-row-reverse")}>
@@ -175,7 +175,7 @@ export default function ColorRulesPage() {
           <Tabs defaultValue={categories[0] || "STATUS"} dir={isRTL ? "rtl" : "ltr"}>
             <TabsList className={cn("mb-6 w-full justify-start overflow-x-auto h-auto p-1 bg-muted/50", isRTL && "flex-row-reverse")}>
               {categories.map(cat => (
-                <TabsTrigger key={cat} value={cat} className="capitalize px-6 py-2">
+                <TabsTrigger key={cat} value={cat} className="capitalize px-4 py-2">
                   {cat.replace(/_/g, ' ')}
                 </TabsTrigger>
               ))}

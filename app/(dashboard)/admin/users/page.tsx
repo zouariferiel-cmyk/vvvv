@@ -404,7 +404,7 @@ export default function UsersPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">{t('userManagement')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{t('userManagement')}</h1>
           <p className="text-muted-foreground">{t('manageSystemUsersAnd')}</p>
         </div>
         <Button onClick={openCreate}>
@@ -605,44 +605,44 @@ export default function UsersPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('name')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('email')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('role')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('department')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('status')}</th>
-                    <th className="text-left py-4 px-6 font-semibold text-foreground">{t('lastLogin')}</th>
-                    <th className="text-right py-4 px-6 font-semibold text-foreground">{t('actions')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('name')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('email')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('role')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('department')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('status')}</th>
+                    <th className="text-left py-4 px-4 font-semibold text-foreground">{t('lastLogin')}</th>
+                    <th className="text-right py-4 px-4 font-semibold text-foreground">{t('actions')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {isFetching ? (
                     <tr>
-                      <td className="py-6 px-6 text-muted-foreground" colSpan={7}>
+                      <td className="py-4 px-4 text-muted-foreground" colSpan={7}>
                         {t('loading')}
                       </td>
                     </tr>
                   ) : error ? (
                     <tr>
-                      <td className="py-6 px-6 text-destructive" colSpan={7}>
+                      <td className="py-4 px-4 text-destructive" colSpan={7}>
                         {error}
                       </td>
                     </tr>
                   ) : items.length === 0 ? (
                     <tr>
-                      <td className="py-6 px-6 text-muted-foreground" colSpan={7}>
+                      <td className="py-4 px-4 text-muted-foreground" colSpan={7}>
                         {t('noUsers')}
                       </td>
                     </tr>
                   ) : (
                     items.map((u) => (
                       <tr key={u.userId} className="border-b border-border hover:bg-muted/30 transition-colors">
-                        <td className="py-4 px-6 text-foreground font-medium">{u.fullName}</td>
-                        <td className="py-4 px-6 text-muted-foreground">{u.email}</td>
-                        <td className="py-4 px-6 text-muted-foreground">
+                        <td className="py-4 px-4 text-foreground font-medium">{u.fullName}</td>
+                        <td className="py-4 px-4 text-muted-foreground">{u.email}</td>
+                        <td className="py-4 px-4 text-muted-foreground">
                           {getRoleLabel(u.roles && u.roles.length > 0 ? u.roles[0].roleName : null, language)}
                         </td>
-                        <td className="py-4 px-6 text-muted-foreground">{u.departmentName || "—"}</td>
-                        <td className="py-4 px-6">
+                        <td className="py-4 px-4 text-muted-foreground">{u.departmentName || "—"}</td>
+                        <td className="py-4 px-4">
                           <Badge
                             variant="outline"
                             className={
@@ -654,10 +654,10 @@ export default function UsersPage() {
                             {u.isActive ? (t('active')) : (t('inactive'))}
                           </Badge>
                         </td>
-                        <td className="py-4 px-6 text-muted-foreground text-xs">
+                        <td className="py-4 px-4 text-muted-foreground text-xs">
                           {u.lastLogin ? timeAgo(u.lastLogin) : "—"}
                         </td>
-                        <td className="py-4 px-6 text-right">
+                        <td className="py-4 px-4 text-right">
                           <div className="flex gap-2 justify-end">
                             <div className="flex items-center gap-2 pr-2">
                               <Switch

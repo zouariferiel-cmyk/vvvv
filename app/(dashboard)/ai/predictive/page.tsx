@@ -189,7 +189,7 @@ ${pred.recommendation}`
             <BrainCircuit className="h-8 w-8 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">{t("predictiveMaintenance")}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t("predictiveMaintenance")}</h1>
             <p className="text-muted-foreground italic">{t("predictiveMaintenanceDesc")}</p>
           </div>
         </div>
@@ -271,10 +271,10 @@ ${pred.recommendation}`
           <CardContent className="p-0">
             {predictions.length === 0 ? (
               <div className="py-20 text-center">
-                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="bg-primary/10 w-16 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Gauge className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold mb-2">{t("noEquipmentData")}</h3>
+                <h3 className="text-base sm:text-lg font-semibold mb-2">{t("noEquipmentData")}</h3>
                 <p className="text-muted-foreground">{t("equipmentMustBeReg")}</p>
               </div>
             ) : filteredPredictions.length === 0 ? (
@@ -371,7 +371,7 @@ ${pred.recommendation}`
       {/* Detail Cards for HIGH & CRITICAL */}
       {filteredPredictions.some(p => p.riskLevel === "CRITICAL" || p.riskLevel === "HIGH") && (
         <motion.div variants={fadeInUp}>
-          <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
+          <h2 className="text-base sm:text-lg font-semibold mb-3 flex items-center gap-2">
             <TrendingUp className="h-5 w-5 text-primary" />
             {t("riskFactorDetails")}
           </h2>

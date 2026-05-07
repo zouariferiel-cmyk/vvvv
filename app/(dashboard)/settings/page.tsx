@@ -12,7 +12,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl mx-auto pb-10">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">{t('settings')}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">{t('settings')}</h1>
         <p className="text-muted-foreground mt-1">{t('globalSystemConfigur')}</p>
       </div>
 
@@ -20,7 +20,7 @@ export default function SettingsPage() {
         <Link href="/settings/color-rules">
           <Card className="hover:shadow-md transition-all hover:border-primary cursor-pointer h-full group">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between text-lg">
+              <CardTitle className="flex items-center justify-between text-base sm:text-lg">
                 <div className="flex items-center gap-2">
                   <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                     <Palette className="h-5 w-5" />

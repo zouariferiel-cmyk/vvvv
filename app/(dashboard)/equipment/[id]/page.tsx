@@ -110,11 +110,11 @@ export default function AssetDetailPage() {
   }, [equipmentId, language, toast])
 
   if (isLoading) {
-    return <div className="p-8 text-center">{t("loading")}</div>
+    return <div className="p-4 sm:p-6 text-center">{t("loading")}</div>
   }
 
   if (!equipment) {
-    return <div className="p-8 text-center text-destructive">{t("noData")}</div>
+    return <div className="p-4 sm:p-6 text-center text-destructive">{t("noData")}</div>
   }
 
   const deptName = departments.find(d => d.departmentId === equipment.departmentId)?.departmentName || "—"
@@ -168,7 +168,7 @@ export default function AssetDetailPage() {
   const qrUrl = typeof window !== "undefined" ? window.location.href : `https://cmms.local/equipment/${equipmentId}`
 
   return (
-    <div className="p-6 space-y-6 pb-12">
+    <div className="p-4 space-y-6 pb-12">
       {/* Header Bar */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -204,7 +204,7 @@ export default function AssetDetailPage() {
                 <DialogTitle>{t('equipmentQrCode')}</DialogTitle>
                 <DialogDescription>{t('scanToQuicklyAccessT')}</DialogDescription>
               </DialogHeader>
-              <div className="flex justify-center p-6 bg-white rounded-lg">
+              <div className="flex justify-center p-4 bg-white rounded-lg">
                 <QRCodeSVG value={qrUrl} size={250} level="H" includeMargin />
               </div>
               <p className="font-mono text-sm">{equipment.serialNumber}</p>
@@ -217,7 +217,7 @@ export default function AssetDetailPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-4">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-4">
         {/* Sidebar Info */}
         <div className="space-y-6 md:col-span-1">
           <Card>
@@ -345,7 +345,7 @@ export default function AssetDetailPage() {
                           <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-1">
                             {t.label || t('thresholdN', { n: i + 1 })}
                           </p>
-                          <p className="text-lg font-bold font-mono">
+                          <p className="text-base sm:text-lg font-bold font-mono">
                             {t.value} {equipment.meterUnit || "units"}
                           </p>
                         </div>

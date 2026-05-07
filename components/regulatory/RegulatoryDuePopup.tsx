@@ -102,13 +102,13 @@ export function RegulatoryDuePopup() {
     }}>
       <DialogContent showCloseButton={false} className="sm:max-w-md bg-card/95 backdrop-blur-xl border-border shadow-2xl p-0 overflow-hidden rounded-3xl">
         <div className="h-2 w-full bg-primary" />
-        <div className="p-6 space-y-6">
+        <div className="p-4 space-y-6">
           <DialogHeader className="space-y-2">
             <div className="flex items-center gap-3 text-primary mb-2">
                 <div className="bg-primary/10 p-2 rounded-xl">
                     <ShieldAlert className="h-6 w-6" />
                 </div>
-                <DialogTitle className="text-xl font-black uppercase tracking-tight">
+                <DialogTitle className="text-lg sm:text-xl font-black uppercase tracking-tight">
                     {language === 'fr' ? 'Maintenance Réglementaire Échue' : 'Regulatory Maintenance Due'}
                 </DialogTitle>
             </div>

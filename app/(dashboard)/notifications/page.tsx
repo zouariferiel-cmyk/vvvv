@@ -122,7 +122,7 @@ export default function NotificationsPage() {
       {/* Header */}
       <motion.div variants={fadeInUp} className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
             <Bell className="h-8 w-8 text-primary" />
             {t('notificationCenter')}
           </h1>
@@ -175,7 +175,7 @@ export default function NotificationsPage() {
             ) : filteredNotifications.length === 0 ? (
                <div className="p-20 text-center">
                  <div className="mb-4 flex justify-center">
-                   <Bell className="h-12 w-12 text-muted-foreground opacity-20" />
+                   <Bell className="h-10 w-12 text-muted-foreground opacity-20" />
                  </div>
                  <p className="text-muted-foreground italic">No notifications found.</p>
                </div>
@@ -190,7 +190,7 @@ export default function NotificationsPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, x: -20 }}
                       className={cn(
-                        "p-6 border-b border-border/40 flex items-start justify-between group relative transition-colors",
+                        "p-4 border-b border-border/40 flex items-start justify-between group relative transition-colors",
                         !note.isRead ? "bg-primary/5" : "hover:bg-muted/30"
                       )}
                     >
