@@ -43,6 +43,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 interface NavItem {
   label: string
@@ -166,166 +172,264 @@ export function DashboardSidebar() {
     return user.hasRole(...roles)
   }
 
+  // Nav item wrapper with tooltip for collapsed mode
+  const NavItemWrapper = ({ children, label, href, collapsed: isCollapsed }: { 
+    children: React.ReactNode; 
+    label: string; 
+    href?: string;
+    collapsed: boolean;
+  }) => {
+    if (!isCollapsed) return <>{children}</>
+    
+    return (
+      <Tooltip delayDuration={0}>
+        <TooltipTrigger asChild>
+          {children}
+        </TooltipTrigger>
+        <TooltipContent side={isRtl ? "left" : "right"} className="text-xs">
+          {label}
+        </TooltipContent>
+      </Tooltip>
+    )
+  }
+
   const SidebarContent = () => (
-    <div className="flex h-full flex-col" dir={isRtl ? 'rtl' : 'ltr'}>
-      {/* Logo - Compact */}
-      <div className="flex h-11 items-center justify-between border-b border-sidebar-border px-3">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
-            <Heart className="h-3.5 w-3.5 text-primary-foreground" />
-          </div>
-          {!collapsed && (
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-sm font-bold text-sidebar-foreground"
+    <TooltipProvider>
+      <div className="flex h-full flex-col" dir={isRtl ? 'rtl' : 'ltr'}>
+        {/* Logo - Compact with glow effect */}
+        <div className="flex h-12 items-center justify-between border-b border-sidebar-border/60 px-3">
+          <Link href="/dashboard" className="group flex items-center gap-2.5">
+            <motion.div 
+              className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-primary/80 shadow-sm"
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
             >
-              MedCare
-            </motion.span>
-          )}
-        </Link>
-        {!isMobile && (
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={() => setCollapsed(!collapsed)}
-            className="h-6 w-6"
-          >
-            {collapsed ? (
-              <ChevronRight className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronLeft className="h-3.5 w-3.5" />
+              <Heart className="h-3.5 w-3.5 text-primary-foreground" />
+              <div className="absolute inset-0 rounded-lg bg-primary/20 opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100" />
+            </motion.div>
+            {!collapsed && (
+              <motion.span
+                initial={{ opacity: 0, x: -4 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="text-sm font-semibold tracking-tight text-sidebar-foreground"
+              >
+                MedCare
+              </motion.span>
             )}
-          </Button>
-        )}
-      </div>
+          </Link>
+          {!isMobile && (
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setCollapsed(!collapsed)}
+                className="h-6 w-6 text-muted-foreground hover:text-foreground"
+              >
+                {collapsed ? (
+                  <ChevronRight className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                )}
+              </Button>
+            </motion.div>
+          )}
+        </div>
 
-      {/* Navigation - Compact */}
-      <ScrollArea className="flex-1 min-h-0 px-2 py-2">
-        <nav className="space-y-0.5">
-          {navItems.map((item) => {
-            if (!canAccess(item.roles)) return null
+        {/* Navigation - Compact with premium hover effects */}
+        <ScrollArea className="flex-1 min-h-0 px-2 py-3">
+          <nav className="space-y-0.5">
+            {navItems.map((item, index) => {
+              if (!canAccess(item.roles)) return null
 
-            if (item.children) {
-              const isExpanded = expandedItems.includes(item.label)
-              const parentActive = isParentActive(item.children)
+              if (item.children) {
+                const isExpanded = expandedItems.includes(item.label)
+                const parentActive = isParentActive(item.children)
 
-              return (
-                <div key={item.label}>
-                  <button
-                    onClick={() => toggleExpanded(item.label)}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
-                      parentActive
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                    )}
+                return (
+                  <motion.div 
+                    key={item.label}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.02, duration: 0.2 }}
                   >
-                    <div className="flex items-center gap-2">
-                      <item.icon className="h-3.5 w-3.5 shrink-0" />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
-                    </div>
-                    {!collapsed && (
-                      <ChevronDown
+                    <NavItemWrapper label={item.label} collapsed={collapsed}>
+                      <button
+                        onClick={() => toggleExpanded(item.label)}
                         className={cn(
-                          "h-3 w-3 shrink-0 transition-transform",
-                          isExpanded && "rotate-180"
-                        )}
-                      />
-                    )}
-                  </button>
-                  <AnimatePresence>
-                    {isExpanded && !collapsed && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                        className={cn(
-                          "mt-0.5 space-y-0.5 overflow-hidden border-sidebar-border pl-3",
-                          isRtl ? "mr-3 border-r pr-0" : "ml-3 border-l"
+                          "group relative flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200",
+                          parentActive
+                            ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                            : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
                         )}
                       >
-                        {item.children.map((child) => {
-                          if (!canAccess(child.roles)) return null
-                          return (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              className={cn(
-                                "flex items-center gap-2 rounded-md px-2 py-1 text-[11px] transition-all duration-200",
-                                isActive(child.href)
-                                  ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-                                  : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                              )}
-                            >
-                              {child.icon && <child.icon className="h-3 w-3 shrink-0" />}
-                              <span className="truncate">{child.label}</span>
-                            </Link>
-                          )
-                        })}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )
-            }
+                        {parentActive && (
+                          <motion.div 
+                            layoutId="activeIndicator"
+                            className={cn(
+                              "absolute top-1 bottom-1 w-0.5 rounded-full bg-sidebar-primary",
+                              isRtl ? "right-0" : "left-0"
+                            )}
+                          />
+                        )}
+                        <div className="flex items-center gap-2.5">
+                          <item.icon className={cn(
+                            "h-4 w-4 shrink-0 transition-colors duration-200",
+                            parentActive ? "text-sidebar-primary" : "text-sidebar-foreground/60 group-hover:text-sidebar-foreground/80"
+                          )} />
+                          {!collapsed && <span className="truncate">{item.label}</span>}
+                        </div>
+                        {!collapsed && (
+                          <motion.div
+                            animate={{ rotate: isExpanded ? 180 : 0 }}
+                            transition={{ duration: 0.2, ease: "easeInOut" }}
+                          >
+                            <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                          </motion.div>
+                        )}
+                      </button>
+                    </NavItemWrapper>
+                    <AnimatePresence>
+                      {isExpanded && !collapsed && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: "easeInOut" }}
+                          className={cn(
+                            "mt-1 space-y-0.5 overflow-hidden",
+                            isRtl ? "mr-3 pr-2.5 border-r border-sidebar-border/40" : "ml-3 pl-2.5 border-l border-sidebar-border/40"
+                          )}
+                        >
+                          {item.children.map((child, childIndex) => {
+                            if (!canAccess(child.roles)) return null
+                            return (
+                              <motion.div
+                                key={child.href}
+                                initial={{ opacity: 0, x: -4 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: childIndex * 0.03, duration: 0.15 }}
+                              >
+                                <Link
+                                  href={child.href}
+                                  className={cn(
+                                    "group relative flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-all duration-200",
+                                    isActive(child.href)
+                                      ? "bg-sidebar-primary/10 text-sidebar-primary font-medium"
+                                      : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                                  )}
+                                >
+                                  {child.icon && (
+                                    <child.icon className={cn(
+                                      "h-3.5 w-3.5 shrink-0 transition-colors duration-200",
+                                      isActive(child.href) ? "text-sidebar-primary" : "text-sidebar-foreground/50 group-hover:text-sidebar-foreground/70"
+                                    )} />
+                                  )}
+                                  <span className="truncate">{child.label}</span>
+                                </Link>
+                              </motion.div>
+                            )
+                          })}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                )
+              }
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href!}
-                className={cn(
-                  "flex items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
-                  isActive(item.href!)
-                    ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                )}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="relative">
-                    <item.icon className="h-3.5 w-3.5 shrink-0" />
-                    {collapsed && item.href === '/meters' && meterAlertCount > 0 && (
-                      <div className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white">
-                        {meterAlertCount > 9 ? '9+' : meterAlertCount}
-                      </div>
-                    )}
-                  </div>
-                  {!collapsed && <span className="truncate">{item.label}</span>}
-                </div>
-                {!collapsed && item.href === '/meters' && meterAlertCount > 0 && (
-                  <div className="flex items-center gap-1">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white"
+              return (
+                <motion.div
+                  key={item.href}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.02, duration: 0.2 }}
+                >
+                  <NavItemWrapper label={item.label} href={item.href} collapsed={collapsed}>
+                    <Link
+                      href={item.href!}
+                      className={cn(
+                        "group relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200",
+                        isActive(item.href!)
+                          ? "bg-sidebar-accent text-sidebar-foreground"
+                          : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
+                      )}
                     >
-                      {meterAlertCount > 99 ? '99+' : meterAlertCount}
-                    </motion.div>
-                  </div>
-                )}
-              </Link>
-            )
-          })}
-        </nav>
-      </ScrollArea>
+                      {isActive(item.href!) && (
+                        <motion.div 
+                          layoutId="activeIndicatorMain"
+                          className={cn(
+                            "absolute top-1 bottom-1 w-0.5 rounded-full bg-sidebar-primary",
+                            isRtl ? "right-0" : "left-0"
+                          )}
+                        />
+                      )}
+                      <div className="flex items-center gap-2.5">
+                        <div className="relative">
+                          <item.icon className={cn(
+                            "h-4 w-4 shrink-0 transition-colors duration-200",
+                            isActive(item.href!) ? "text-sidebar-primary" : "text-sidebar-foreground/60 group-hover:text-sidebar-foreground/80"
+                          )} />
+                          {collapsed && item.href === '/meters' && meterAlertCount > 0 && (
+                            <motion.div 
+                              initial={{ scale: 0 }}
+                              animate={{ scale: 1 }}
+                              className="absolute -right-1.5 -top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white shadow-sm"
+                            >
+                              {meterAlertCount > 9 ? '9+' : meterAlertCount}
+                            </motion.div>
+                          )}
+                        </div>
+                        {!collapsed && <span className="truncate">{item.label}</span>}
+                      </div>
+                      {!collapsed && item.href === '/meters' && meterAlertCount > 0 && (
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                          className="flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1.5 text-[10px] font-semibold text-white shadow-sm"
+                        >
+                          {meterAlertCount > 99 ? '99+' : meterAlertCount}
+                        </motion.div>
+                      )}
+                    </Link>
+                  </NavItemWrapper>
+                </motion.div>
+              )
+            })}
+          </nav>
+        </ScrollArea>
 
-      {/* Settings - Compact */}
-      <div className="border-t border-sidebar-border p-2">
-        <Link
-          href="/settings"
-          className={cn(
-            "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
-            isActive("/settings")
-              ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-              : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-          )}
-        >
-          <Settings className="h-3.5 w-3.5 shrink-0" />
-          {!collapsed && <span>{t("settings")}</span>}
-        </Link>
+        {/* Settings - Compact with hover effect */}
+        <div className="border-t border-sidebar-border/60 p-2">
+          <NavItemWrapper label={t("settings")} href="/settings" collapsed={collapsed}>
+            <Link
+              href="/settings"
+              className={cn(
+                "group relative flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200",
+                isActive("/settings")
+                  ? "bg-sidebar-accent text-sidebar-foreground"
+                  : "text-sidebar-foreground/80 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
+              )}
+            >
+              {isActive("/settings") && (
+                <motion.div 
+                  layoutId="activeIndicatorSettings"
+                  className={cn(
+                    "absolute top-1 bottom-1 w-0.5 rounded-full bg-sidebar-primary",
+                    isRtl ? "right-0" : "left-0"
+                  )}
+                />
+              )}
+              <Settings className={cn(
+                "h-4 w-4 shrink-0 transition-all duration-200",
+                isActive("/settings") ? "text-sidebar-primary" : "text-sidebar-foreground/60 group-hover:text-sidebar-foreground/80 group-hover:rotate-45"
+              )} />
+              {!collapsed && <span>{t("settings")}</span>}
+            </Link>
+          </NavItemWrapper>
+        </div>
       </div>
-    </div>
+    </TooltipProvider>
   )
 
   if (isMobile) {
@@ -334,16 +438,16 @@ export function DashboardSidebar() {
         <SheetTrigger asChild>
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             className={cn(
-              "fixed top-2 z-40 lg:hidden",
-              isRtl ? "right-2" : "left-2"
+              "fixed top-2.5 z-40 h-9 w-9 lg:hidden shadow-sm",
+              isRtl ? "right-2.5" : "left-2.5"
             )}
           >
             <Menu className="h-4 w-4" />
           </Button>
         </SheetTrigger>
-        <SheetContent side={isRtl ? "right" : "left"} className="w-52 p-0">
+        <SheetContent side={isRtl ? "right" : "left"} className="w-56 p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation</SheetTitle>
             <SheetDescription>Dashboard navigation menu</SheetDescription>
@@ -355,14 +459,17 @@ export function DashboardSidebar() {
   }
 
   return (
-    <aside
+    <motion.aside
+      initial={{ x: isRtl ? 20 : -20, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
       className={cn(
-        "sticky top-0 z-40 flex h-screen flex-col border-sidebar-border bg-sidebar transition-all duration-200 shrink-0",
-        collapsed ? "w-12" : "w-52",
+        "sticky top-0 z-40 flex h-screen flex-col border-sidebar-border/60 bg-sidebar transition-all duration-300 ease-out shrink-0",
+        collapsed ? "w-14" : "w-56",
         isRtl ? "border-l" : "border-r"
       )}
     >
       <SidebarContent />
-    </aside>
+    </motion.aside>
   )
 }

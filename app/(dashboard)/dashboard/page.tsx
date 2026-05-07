@@ -54,7 +54,7 @@ import type { WorkOrderResponse, ClaimListItemResponse } from "@/lib/api/types"
 import { cn } from "@/lib/utils"
 import { formatDistanceToNow, format } from "date-fns"
 import { WorkOrderTypeBadge } from "@/components/work-order-type-badge"
-import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem } from "@/components/ui/motion-fade"
+import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem, BlurFade, CountUp } from "@/components/ui/motion-fade"
 
 const DONUT_COLORS = ["#6366f1", "#f43f5e", "#f59e0b", "#10b981"]
 
@@ -142,29 +142,37 @@ export default function DashboardPage() {
   return (
     <div className="space-y-3" dir={isRTL ? "rtl" : "ltr"}>
       {/* Header */}
-      <AnimatedSection className={cn("flex items-center justify-between gap-3 flex-wrap", isRTL ? "flex-row-reverse" : "")}>
-        <div className={cn("flex items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
-          <div className="p-1.5 rounded-lg bg-primary/10">
+      <BlurFade delay={0.05} className={cn("flex items-center justify-between gap-3 flex-wrap", isRTL ? "flex-row-reverse" : "")}>
+        <div className={cn("flex items-center gap-2.5", isRTL ? "flex-row-reverse" : "")}>
+          <motion.div 
+            whileHover={{ scale: 1.05, rotate: 3 }}
+            transition={{ type: "spring", stiffness: 400, damping: 20 }}
+            className="p-2 rounded-lg bg-primary/10"
+          >
             <LayoutDashboard className="h-4 w-4 text-primary" />
-          </div>
+          </motion.div>
           <div>
-            <h1 className="text-base font-semibold tracking-tight text-foreground">{t('dashboard')}</h1>
+            <h1 className="text-sm font-semibold tracking-tight text-foreground sm:text-base">{t('dashboard')}</h1>
             <p className="text-[10px] text-muted-foreground hidden sm:block">Last updated {format(lastUpdated, 'HH:mm')}</p>
           </div>
         </div>
-        <div className={cn("flex gap-1.5", isRTL ? "flex-row-reverse" : "")}>
+        <div className={cn("flex gap-2", isRTL ? "flex-row-reverse" : "")}>
           {(isManager || isTechnician) && (
-            <Button size="sm" className="h-7 gap-1.5 shadow-sm" asChild>
-              <Link href="/claims/new"><Plus className="h-3 w-3" /> {t('newClaim')}</Link>
-            </Button>
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button size="sm" className="h-8 gap-1.5 shadow-sm text-xs" asChild>
+                <Link href="/claims/new"><Plus className="h-3.5 w-3.5" /> {t('newClaim')}</Link>
+              </Button>
+            </motion.div>
           )}
           {isManager && (
-            <Button size="sm" variant="outline" className="h-7 gap-1.5 border-border/60" asChild>
-              <Link href="/work-orders/new"><Wrench className="h-3 w-3" /> {t('newWorkOrder')}</Link>
-            </Button>
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button size="sm" variant="outline" className="h-8 gap-1.5 border-border/50 text-xs" asChild>
+                <Link href="/work-orders/new"><Wrench className="h-3.5 w-3.5" /> {t('newWorkOrder')}</Link>
+              </Button>
+            </motion.div>
           )}
         </div>
-      </AnimatedSection>
+      </BlurFade>
 
       {/* KPI Cards */}
       {(isManager || isFinance) && (

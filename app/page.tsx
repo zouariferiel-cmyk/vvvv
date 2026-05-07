@@ -30,7 +30,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useI18n, LanguageSwitcher } from "@/lib/i18n"
-import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem } from "@/components/ui/motion-fade"
+import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem, BlurFade, BlurFadeText, CountUp, FloatingElement } from "@/components/ui/motion-fade"
 
 export default function LandingPage() {
   const { t } = useI18n()
@@ -185,13 +185,23 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 shadow-lg shadow-violet-600/20">
-              <Heart className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-foreground">
+      <motion.nav 
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70"
+      >
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="group flex items-center gap-2.5">
+            <motion.div 
+              whileHover={{ scale: 1.05, rotate: 3 }}
+              transition={{ type: "spring", stiffness: 400, damping: 20 }}
+              className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/80 shadow-md"
+            >
+              <Heart className="h-4.5 w-4.5 text-primary-foreground" />
+              <div className="absolute inset-0 rounded-xl bg-primary/30 opacity-0 blur-lg transition-opacity duration-300 group-hover:opacity-100" />
+            </motion.div>
+            <span className="text-lg font-semibold tracking-tight text-foreground">
               MedCare <span className="text-primary">GMAO</span>
             </span>
           </Link>
@@ -226,15 +236,21 @@ export default function LandingPage() {
             </Link>
           </div>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pb-20 pt-32 sm:pb-32 sm:pt-40">
+      <section className="relative overflow-hidden pb-16 pt-24 sm:pb-24 sm:pt-32 lg:pb-32 lg:pt-36">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute left-1/4 top-0 h-[600px] w-[600px] rounded-full bg-violet-200/30 blur-3xl dark:bg-violet-900/20 animate-pulse-soft" style={{ animationDelay: "0s" }} />
-          <div className="absolute right-1/4 top-1/4 h-[500px] w-[500px] rounded-full bg-orange-200/30 blur-3xl dark:bg-orange-900/20 animate-pulse-soft" style={{ animationDelay: "1s" }} />
-          <div className="absolute bottom-0 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-blue-200/20 blur-3xl dark:bg-blue-900/10 animate-pulse-soft" style={{ animationDelay: "2s" }} />
-          <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] dark:opacity-[0.05]" />
+          <FloatingElement duration={6} distance={15} className="absolute left-1/4 top-0">
+            <div className="h-[400px] w-[400px] sm:h-[500px] sm:w-[500px] rounded-full bg-primary/10 blur-3xl dark:bg-primary/5" />
+          </FloatingElement>
+          <FloatingElement duration={8} distance={20} className="absolute right-1/4 top-1/4">
+            <div className="h-[350px] w-[350px] sm:h-[450px] sm:w-[450px] rounded-full bg-accent/10 blur-3xl dark:bg-accent/5" />
+          </FloatingElement>
+          <FloatingElement duration={7} distance={12} className="absolute bottom-0 left-1/2 -translate-x-1/2">
+            <div className="h-[450px] w-[450px] sm:h-[550px] sm:w-[550px] rounded-full bg-secondary/20 blur-3xl dark:bg-secondary/10" />
+          </FloatingElement>
+          <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.02] dark:opacity-[0.03]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -304,19 +320,25 @@ export default function LandingPage() {
                 hidden: { opacity: 0, y: 30 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
               }}
-              className="mt-16 grid grid-cols-2 gap-8 border-t border-border/60 pt-8 sm:grid-cols-4"
+              className="mt-12 grid grid-cols-2 gap-6 border-t border-border/40 pt-8 sm:grid-cols-4 sm:mt-16 sm:gap-8"
             >
               {[
-                { value: "500+", label: t("hospitals") },
-                { value: "50,000+", label: t("equipmentManaged") },
-                { value: "99.9%", label: t("uptime") },
-                { value: "40%", label: t("downtimeReduction") },
+                { value: 500, suffix: "+", label: t("hospitals") },
+                { value: 50000, suffix: "+", label: t("equipmentManaged"), format: "50,000" },
+                { value: 99.9, suffix: "%", label: t("uptime"), decimals: 1 },
+                { value: 40, suffix: "%", label: t("downtimeReduction") },
               ].map((stat, i) => (
-                <div key={stat.label} className="group">
-                  <div className="text-2xl font-bold tracking-tight text-foreground transition-all duration-300 group-hover:text-primary sm:text-3xl">
-                    {stat.value}
+                <div key={stat.label} className="group text-center sm:text-left">
+                  <div className="text-xl font-bold tracking-tight text-foreground transition-all duration-300 group-hover:text-primary sm:text-2xl lg:text-3xl">
+                    <CountUp 
+                      end={stat.value} 
+                      suffix={stat.suffix} 
+                      decimals={stat.decimals || 0}
+                      delay={0.5 + i * 0.1}
+                      duration={1.8}
+                    />
                   </div>
-                  <div className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">
+                  <div className="text-xs sm:text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">
                     {stat.label}
                   </div>
                 </div>
@@ -327,25 +349,29 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="border-t border-border/50 bg-muted/30 py-20 sm:py-32">
+      <section id="features" className="border-t border-border/40 bg-muted/20 py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("features")}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <BlurFade delay={0.1} className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">{t("features")}</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg max-w-2xl mx-auto">
               {t("hospitalGradeMaintenance")}
             </p>
-          </AnimatedSection>
+          </BlurFade>
 
-          <StaggerContainer className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <StaggerContainer className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 sm:mt-12 lg:mt-14" staggerDelay={0.04}>
             {features.map((feature, index) => (
               <motion.div key={feature.title} variants={fadeInUpItem}>
-                <Card className="group h-full cursor-pointer border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-premium-lg hover:border-primary/20">
-                  <CardContent className="flex h-full flex-col p-6">
-                    <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} shadow-lg transition-transform duration-300 group-hover:scale-110`}>
-                      <feature.icon className="h-6 w-6 text-primary-foreground" />
-                    </div>
-                    <h3 className="mb-2 font-semibold text-foreground">{feature.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+                <Card className="group h-full cursor-pointer border-border/40 bg-card/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-premium-lg hover:border-primary/20">
+                  <CardContent className="flex h-full flex-col p-5">
+                    <motion.div 
+                      whileHover={{ scale: 1.1, rotate: 3 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                      className={`mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br ${feature.color} shadow-md`}
+                    >
+                      <feature.icon className="h-5 w-5 text-primary-foreground" />
+                    </motion.div>
+                    <h3 className="mb-1.5 text-sm font-semibold text-foreground">{feature.title}</h3>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{feature.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -355,37 +381,41 @@ export default function LandingPage() {
       </section>
 
       {/* KPI Section */}
-      <section id="kpis" className="py-20 sm:py-32">
+      <section id="kpis" className="py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("kpiPreview")}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <BlurFade delay={0.1} className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">{t("kpiPreview")}</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg max-w-2xl mx-auto">
               {t("trackMetrics")}
             </p>
-          </AnimatedSection>
+          </BlurFade>
 
-          <StaggerContainer className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer className="mt-10 grid gap-4 grid-cols-2 lg:grid-cols-3 sm:mt-12" staggerDelay={0.05}>
             {kpis.map((kpi, index) => (
               <motion.div key={kpi.label} variants={fadeInUpItem}>
-                <Card className="group overflow-hidden border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-2">
-                        <p className="text-sm font-medium text-muted-foreground">{kpi.fullLabel}</p>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">{kpi.value}</span>
-                          <span className="text-sm text-muted-foreground">{kpi.unit}</span>
+                <Card className="group overflow-hidden border-border/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
+                  <CardContent className="p-4 sm:p-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1.5 min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-medium text-muted-foreground truncate">{kpi.fullLabel}</p>
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">{kpi.value}</span>
+                          <span className="text-xs sm:text-sm text-muted-foreground">{kpi.unit}</span>
                         </div>
-                        <div className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-all duration-300 group-hover:scale-105 ${
+                        <div className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] sm:text-xs font-medium transition-all duration-300 group-hover:scale-105 ${
                           kpi.trend.startsWith("+") ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
                         }`}>
-                          {kpi.trend.startsWith("+") ? <TrendingUp className="h-3 w-3" /> : <TrendingUp className="h-3 w-3 rotate-180" />}
+                          {kpi.trend.startsWith("+") ? <TrendingUp className="h-2.5 w-2.5 sm:h-3 sm:w-3" /> : <TrendingUp className="h-2.5 w-2.5 sm:h-3 sm:w-3 rotate-180" />}
                           {kpi.trend}
                         </div>
                       </div>
-                      <div className={`rounded-xl p-3 ${kpi.bgColor} dark:bg-opacity-20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-md`}>
-                        <kpi.icon className={`h-6 w-6 ${kpi.color}`} />
-                      </div>
+                      <motion.div 
+                        whileHover={{ scale: 1.1 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                        className={`rounded-lg p-2 sm:p-2.5 ${kpi.bgColor} dark:bg-opacity-20 shrink-0`}
+                      >
+                        <kpi.icon className={`h-5 w-5 sm:h-6 sm:w-6 ${kpi.color}`} />
+                      </motion.div>
                     </div>
                   </CardContent>
                 </Card>
@@ -396,30 +426,32 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="border-t border-border/50 bg-muted/30 py-20 sm:py-32">
+      <section id="testimonials" className="border-t border-border/40 bg-muted/20 py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("testimonials")}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <BlurFade delay={0.1} className="text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl">{t("testimonials")}</h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg max-w-2xl mx-auto">
               {t("trustedByLeading")}
             </p>
-          </AnimatedSection>
+          </BlurFade>
 
-          <StaggerContainer className="mt-16 grid gap-6 lg:grid-cols-3">
+          <StaggerContainer className="mt-10 grid gap-4 sm:gap-5 lg:grid-cols-3 sm:mt-12" staggerDelay={0.06}>
             {testimonials.map((testimonial, index) => (
               <motion.div key={testimonial.author} variants={fadeInUpItem}>
-                <Card className="group h-full border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg hover:border-primary/20">
-                  <CardContent className="flex h-full flex-col p-6">
-                    <div className="mb-4 flex gap-1">
+                <Card className="group h-full border-border/40 bg-card/70 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg hover:border-primary/20">
+                  <CardContent className="flex h-full flex-col p-5">
+                    <div className="mb-3 flex gap-0.5">
                       {[...Array(5)].map((_, i) => (
-                        <Sparkles key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400 transition-all duration-300 group-hover:scale-110" style={{ transitionDelay: `${i * 50}ms` }} />
+                        <motion.div key={i} whileHover={{ scale: 1.2 }} transition={{ type: "spring", stiffness: 400, damping: 15 }}>
+                          <Sparkles className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
+                        </motion.div>
                       ))}
                     </div>
-                    <p className="flex-1 leading-relaxed text-muted-foreground">&ldquo;{testimonial.quote}&rdquo;</p>
-                    <div className="mt-6 border-t border-border/50 pt-4">
-                      <p className="font-semibold text-foreground">{testimonial.author}</p>
-                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                      <p className="text-sm font-medium text-primary">{testimonial.hospital}</p>
+                    <p className="flex-1 text-sm leading-relaxed text-muted-foreground">&ldquo;{testimonial.quote}&rdquo;</p>
+                    <div className="mt-4 border-t border-border/40 pt-3">
+                      <p className="text-sm font-semibold text-foreground">{testimonial.author}</p>
+                      <p className="text-xs text-muted-foreground">{testimonial.role}</p>
+                      <p className="text-xs font-medium text-primary">{testimonial.hospital}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -430,39 +462,49 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 sm:py-32">
+      <section className="py-16 sm:py-24 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-600 to-purple-600 px-8 py-16 text-center shadow-2xl shadow-violet-600/25 sm:px-16 sm:py-24">
-            <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
-            <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-            <div className="relative">
-              <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl">
-                {t("readyToTransform")}
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-                {t("joinHospitals")}
-              </p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Link href="/login">
-                  <Button size="lg" className="h-12 gap-2 bg-white px-8 text-violet-600 shadow-lg hover:bg-white/90 hover:shadow-xl transition-all duration-300">
-                    {t("requestDemo")}
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link href="/dashboard">
-                  <Button size="lg" variant="outline" className="h-12 gap-2 border-white/30 px-8 text-primary-foreground hover:bg-white/10 hover:border-white/50 transition-all duration-300">
-                    {t("exploreDashboard")}
-                  </Button>
-                </Link>
+          <BlurFade delay={0.1}>
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-r from-primary to-primary/80 px-6 py-12 text-center shadow-xl shadow-primary/20 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+              <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
+              <FloatingElement duration={5} distance={10} className="absolute -top-16 -right-16 sm:-top-20 sm:-right-20">
+                <div className="h-48 w-48 sm:h-56 sm:w-56 rounded-full bg-white/10 blur-3xl" />
+              </FloatingElement>
+              <FloatingElement duration={6} distance={12} className="absolute -bottom-16 -left-16 sm:-bottom-20 sm:-left-20">
+                <div className="h-48 w-48 sm:h-56 sm:w-56 rounded-full bg-white/10 blur-3xl" />
+              </FloatingElement>
+              <div className="relative">
+                <h2 className="text-2xl font-bold tracking-tight text-primary-foreground sm:text-3xl lg:text-4xl">
+                  {t("readyToTransform")}
+                </h2>
+                <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-primary-foreground/80">
+                  {t("joinHospitals")}
+                </p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:mt-10">
+                  <Link href="/login">
+                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                      <Button size="lg" className="h-11 gap-2 bg-white px-6 sm:px-8 text-primary shadow-lg hover:bg-white/95 hover:shadow-xl transition-all duration-300">
+                        {t("requestDemo")}
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </motion.div>
+                  </Link>
+                  <Link href="/dashboard">
+                    <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                      <Button size="lg" variant="outline" className="h-11 gap-2 border-white/30 px-6 sm:px-8 text-primary-foreground hover:bg-white/10 hover:border-white/50 transition-all duration-300">
+                        {t("exploreDashboard")}
+                      </Button>
+                    </motion.div>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </BlurFade>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 bg-muted/30 py-12">
+      <footer className="border-t border-border/40 bg-muted/20 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">

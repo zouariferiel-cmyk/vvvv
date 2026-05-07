@@ -20,11 +20,11 @@ import {
   Sparkles,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Checkbox } from "@/components/ui/checkbox"
 import { useI18n, LanguageSwitcher } from "@/lib/i18n"
 import { useAuth } from "@/lib/auth-context"
+import { BlurFade, FloatingElement, CountUp } from "@/components/ui/motion-fade"
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -80,105 +80,99 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       {/* Left Side - Marketing/Illustration */}
-      <div className="relative hidden w-full overflow-hidden bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 lg:flex lg:w-1/2">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-white/10 blur-3xl animate-pulse-soft" />
-          <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl animate-pulse-soft" style={{ animationDelay: "2s" }} />
-          <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/5" />
+      <div className="relative hidden w-full overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-primary/80 lg:flex lg:w-1/2">
+        <div className="absolute inset-0 opacity-30">
+          <FloatingElement duration={6} distance={15} className="absolute -top-20 -left-20">
+            <div className="h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+          </FloatingElement>
+          <FloatingElement duration={8} distance={20} className="absolute -bottom-20 -right-20">
+            <div className="h-80 w-80 rounded-full bg-white/10 blur-3xl" />
+          </FloatingElement>
+          <div className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/5" />
         </div>
-        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.08]" />
+        <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.05]" />
 
-        <div className="relative flex h-full flex-col justify-between p-12">
+        <div className="relative flex h-full flex-col justify-between p-8 lg:p-10 xl:p-12">
           {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-            className="flex items-center gap-3"
-          >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm shadow-lg">
-              <Heart className="h-6 w-6 text-primary-foreground" />
+          <BlurFade delay={0.1}>
+            <div className="flex items-center gap-2.5">
+              <motion.div 
+                whileHover={{ scale: 1.05, rotate: 3 }}
+                transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm shadow-md"
+              >
+                <Heart className="h-5 w-5 text-primary-foreground" />
+              </motion.div>
+              <span className="text-xl font-semibold tracking-tight text-primary-foreground">
+                MedCare GMAO
+              </span>
             </div>
-            <span className="text-2xl font-bold tracking-tight text-primary-foreground">
-              MedCare GMAO
-            </span>
-          </motion.div>
+          </BlurFade>
 
           {/* Center Content */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={stagger}
-            className="space-y-8"
-          >
-            <motion.div variants={fadeUp} custom={0.2}>
-              <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-primary-foreground xl:text-5xl">
+          <div className="space-y-6">
+            <BlurFade delay={0.15}>
+              <h1 className="text-2xl font-bold leading-[1.15] tracking-tight text-primary-foreground lg:text-3xl xl:text-4xl">
                 {t('nextGenerationHospit')}
               </h1>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-primary-foreground/80">
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-primary-foreground/80 lg:text-base lg:max-w-md">
                 {t('loginSubtitle')}
               </p>
-            </motion.div>
+            </BlurFade>
 
             {/* Feature Pills */}
-            <motion.div
-              variants={fadeUp}
-              custom={0.3}
-              className="flex flex-wrap gap-3"
-            >
-              {features.map((feature, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:bg-white/20 hover:scale-105"
-                >
-                  <feature.icon className="h-4 w-4 text-primary-foreground" />
-                  <span className="text-sm font-medium text-primary-foreground">{feature.text}</span>
-                </div>
-              ))}
-            </motion.div>
+            <BlurFade delay={0.25}>
+              <div className="flex flex-wrap gap-2">
+                {features.map((feature, index) => (
+                  <motion.div
+                    key={index}
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className="flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 backdrop-blur-sm border border-white/10 transition-colors duration-200 hover:bg-white/15"
+                  >
+                    <feature.icon className="h-3.5 w-3.5 text-primary-foreground" />
+                    <span className="text-xs font-medium text-primary-foreground">{feature.text}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </BlurFade>
 
             {/* Stats Grid */}
-            <motion.div
-              variants={fadeUp}
-              custom={0.4}
-              className="relative mt-8"
-            >
-              <div className="grid grid-cols-3 gap-4">
+            <BlurFade delay={0.35}>
+              <div className="grid grid-cols-3 gap-3">
                 {[
-                  { icon: CheckCircle2, value: "98.5%", label: t('availability'), color: "text-emerald-300" },
-                  { icon: Activity, value: "156", label: t('equipment'), color: "text-blue-300" },
-                  { icon: Wrench, value: "24", label: t('activeWOs'), color: "text-orange-300" },
+                  { icon: CheckCircle2, value: 98.5, suffix: "%", label: t('availability'), color: "text-emerald-300", decimals: 1 },
+                  { icon: Activity, value: 156, suffix: "", label: t('equipment'), color: "text-blue-300" },
+                  { icon: Wrench, value: 24, suffix: "", label: t('activeWOs'), color: "text-orange-300" },
                 ].map((stat, i) => (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: 0.5 + i * 0.1, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                    className="group rounded-2xl bg-white/10 p-4 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:bg-white/20 hover:scale-[1.02]"
+                    whileHover={{ scale: 1.02, y: -2 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className="group rounded-xl bg-white/10 p-3 lg:p-4 backdrop-blur-sm border border-white/10 transition-colors duration-200 hover:bg-white/15"
                   >
                     <div className="flex h-full flex-col justify-between">
-                      <stat.icon className={`h-8 w-8 ${stat.color} transition-transform duration-300 group-hover:scale-110`} />
-                      <div className="mt-3">
-                        <div className="text-2xl font-bold tracking-tight text-primary-foreground">{stat.value}</div>
-                        <div className="text-xs text-primary-foreground/70">{stat.label}</div>
+                      <stat.icon className={`h-6 w-6 lg:h-7 lg:w-7 ${stat.color}`} />
+                      <div className="mt-2 lg:mt-3">
+                        <div className="text-lg lg:text-xl xl:text-2xl font-bold tracking-tight text-primary-foreground">
+                          <CountUp end={stat.value} suffix={stat.suffix} decimals={stat.decimals || 0} delay={0.4 + i * 0.1} duration={1.5} />
+                        </div>
+                        <div className="text-[10px] lg:text-xs text-primary-foreground/70">{stat.label}</div>
                       </div>
                     </div>
                   </motion.div>
                 ))}
               </div>
-            </motion.div>
-          </motion.div>
+            </BlurFade>
+          </div>
 
           {/* Security Badge */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="flex items-center gap-3"
-          >
-            <Lock className="h-5 w-5 text-primary-foreground/70" />
-            <span className="text-sm text-primary-foreground/70">{t("secureLogin")}</span>
-          </motion.div>
+          <BlurFade delay={0.5}>
+            <div className="flex items-center gap-2">
+              <Lock className="h-4 w-4 text-primary-foreground/60" />
+              <span className="text-xs text-primary-foreground/60">{t("secureLogin")}</span>
+            </div>
+          </BlurFade>
         </div>
       </div>
 
@@ -242,7 +236,7 @@ export default function LoginPage() {
                     placeholder={t('emailPlaceholder') || "admin@hospital.com"}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="h-12 pl-10 transition-all duration-200 border-border/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                    className="h-11 pl-10 text-sm transition-all duration-200 border-border/50 focus:border-primary/40 focus:ring-2 focus:ring-primary/15 rounded-lg"
                     required
                   />
                 </div>
@@ -261,7 +255,7 @@ export default function LoginPage() {
                     placeholder={t('passwordPlaceholder') || "8+ characters"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="h-12 pl-10 pr-10 transition-all duration-200 border-border/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                    className="h-11 pl-10 pr-10 text-sm transition-all duration-200 border-border/50 focus:border-primary/40 focus:ring-2 focus:ring-primary/15 rounded-lg"
                     required
                   />
                   <button
@@ -288,18 +282,20 @@ export default function LoginPage() {
               </div>
 
               {/* Login Button */}
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="h-12 w-full shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/30 active:scale-[0.98]"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-                    {t('signingIn')}
-                  </span>
-                ) : t("login")}
-              </Button>
+              <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-11 w-full shadow-md shadow-primary/15 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20"
+                >
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <span className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                      {t('signingIn')}
+                    </span>
+                  ) : t("login")}
+                </Button>
+              </motion.div>
 
               {error && (
                 <motion.p

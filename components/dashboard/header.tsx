@@ -165,8 +165,11 @@ export function DashboardHeader() {
   }, [user?.id])
 
   return (
-    <header 
-      className="sticky top-0 z-30 flex h-11 items-center justify-between border-b border-border/50 bg-background/80 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
+    <motion.header 
+      initial={{ y: -10, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-border/40 bg-background/85 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Search */}
@@ -176,7 +179,7 @@ export function DashboardHeader() {
           <Input
             placeholder={t("search")}
             className={cn(
-              "h-7 w-full text-xs bg-muted/30 border-transparent focus:border-primary/30 focus:bg-background focus:ring-2 focus:ring-primary/10 transition-all duration-200",
+              "h-8 w-full text-xs bg-muted/40 border-transparent rounded-lg focus:border-primary/30 focus:bg-background focus:ring-2 focus:ring-primary/10 focus:shadow-sm transition-all duration-300 ease-out",
               isRtl ? "pr-8 text-right" : "pl-8 text-left"
             )}
             value={searchQuery}
@@ -336,12 +339,17 @@ export function DashboardHeader() {
         {/* Notifications */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" className="relative h-7 w-7">
-              <Bell className="h-3.5 w-3.5" />
+            <Button variant="ghost" size="icon-sm" className="relative h-8 w-8 hover:bg-muted/60 transition-colors duration-200">
+              <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white">
+                <motion.span 
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 20 }}
+                  className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white shadow-sm"
+                >
                   {unreadCount > 9 ? '9+' : unreadCount}
-                </span>
+                </motion.span>
               )}
             </Button>
           </DropdownMenuTrigger>
@@ -457,7 +465,7 @@ export function DashboardHeader() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-    </header>
+    </motion.header>
   )
 }
 
