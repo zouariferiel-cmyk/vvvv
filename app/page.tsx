@@ -30,7 +30,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { useI18n, LanguageSwitcher } from "@/lib/i18n"
-import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem } from "@/components/ui/motion-fade"
+import { AnimatedSection, AnimatedCard, StaggerContainer, fadeInUpItem, BlurFade, FadeInView, ScaleOnHover } from "@/components/ui/motion-fade"
 
 export default function LandingPage() {
   const { t } = useI18n()
@@ -40,61 +40,61 @@ export default function LandingPage() {
       icon: Database,
       title: t("equipmentRegistry"),
       description: t("equipmentRegistryDesc"),
-      color: "from-violet-500 to-purple-600",
+      color: "from-primary to-primary/70",
     },
     {
       icon: AlertTriangle,
       title: t("incidentWorkflow"),
       description: t("incidentWorkflowDesc"),
-      color: "from-orange-500 to-red-500",
+      color: "from-accent to-accent/70",
     },
     {
       icon: Wrench,
       title: t("workOrderManagement"),
       description: t("workOrderManagementDesc"),
-      color: "from-blue-500 to-cyan-500",
+      color: "from-info to-info/70",
     },
     {
       icon: Clipboard,
       title: t("taskChecklists"),
       description: t("taskChecklistsDesc"),
-      color: "from-green-500 to-emerald-500",
+      color: "from-secondary to-secondary/70",
     },
     {
       icon: Calendar,
       title: t("planningCalendar"),
       description: t("planningCalendarDesc"),
-      color: "from-pink-500 to-rose-500",
+      color: "from-chart-1 to-chart-1/70",
     },
     {
       icon: Gauge,
       title: t("metersThresholds"),
       description: t("metersThresholdsDesc"),
-      color: "from-amber-500 to-yellow-500",
+      color: "from-chart-2 to-chart-2/70",
     },
     {
       icon: Package,
       title: t("sparePartsStock"),
       description: t("sparePartsStockDesc"),
-      color: "from-teal-500 to-cyan-500",
+      color: "from-chart-3 to-chart-3/70",
     },
     {
       icon: Brain,
       title: t("aiPrioritization"),
       description: t("aiPrioritizationDesc"),
-      color: "from-indigo-500 to-violet-500",
+      color: "from-primary to-accent",
     },
     {
       icon: Sparkles,
       title: t("predictiveMaintenance"),
       description: t("predictiveMaintenanceDesc"),
-      color: "from-fuchsia-500 to-pink-500",
+      color: "from-accent to-secondary",
     },
     {
       icon: BarChart3,
       title: t("biDashboards"),
       description: t("biDashboardsDesc"),
-      color: "from-sky-500 to-blue-500",
+      color: "from-info to-primary",
     },
   ]
 
@@ -106,8 +106,8 @@ export default function LandingPage() {
       unit: t("hours"),
       trend: "+12%",
       icon: Clock,
-      color: "text-violet-600",
-      bgColor: "bg-violet-50",
+      color: "text-primary",
+      bgColor: "bg-primary/10",
     },
     {
       label: t("mttr"),
@@ -116,8 +116,8 @@ export default function LandingPage() {
       unit: t("hours"),
       trend: "-18%",
       icon: Wrench,
-      color: "text-orange-600",
-      bgColor: "bg-orange-50",
+      color: "text-accent",
+      bgColor: "bg-accent/10",
     },
     {
       label: t("availabilityRate"),
@@ -126,8 +126,8 @@ export default function LandingPage() {
       unit: "%",
       trend: "+2.3%",
       icon: Target,
-      color: "text-emerald-600",
-      bgColor: "bg-emerald-50",
+      color: "text-secondary",
+      bgColor: "bg-secondary/10",
     },
     {
       label: t("correctivePreventiveRatio"),
@@ -136,8 +136,8 @@ export default function LandingPage() {
       unit: "%",
       trend: "-5%",
       icon: Activity,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
+      color: "text-info",
+      bgColor: "bg-info/10",
     },
     {
       label: t("maintenanceCostEquipment"),
@@ -146,8 +146,8 @@ export default function LandingPage() {
       unit: "/year",
       trend: "-8%",
       icon: TrendingUp,
-      color: "text-pink-600",
-      bgColor: "bg-pink-50",
+      color: "text-chart-1",
+      bgColor: "bg-chart-1/10",
     },
     {
       label: t("maintenanceCostService"),
@@ -156,8 +156,8 @@ export default function LandingPage() {
       unit: "/year",
       trend: "-12%",
       icon: LineChart,
-      color: "text-cyan-600",
-      bgColor: "bg-cyan-50",
+      color: "text-chart-3",
+      bgColor: "bg-chart-3/10",
     },
   ]
 
@@ -188,9 +188,11 @@ export default function LandingPage() {
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 shadow-lg shadow-violet-600/20">
-              <Heart className="h-5 w-5 text-primary-foreground" />
-            </div>
+            <ScaleOnHover scale={1.05}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/20">
+                <Heart className="h-5 w-5 text-primary-foreground" />
+              </div>
+            </ScaleOnHover>
             <span className="text-xl font-bold tracking-tight text-foreground">
               MedCare <span className="text-primary">GMAO</span>
             </span>
@@ -215,12 +217,12 @@ export default function LandingPage() {
           <div className="flex items-center gap-3">
             <LanguageSwitcher />
             <Link href="/login">
-              <Button variant="ghost" className="hidden sm:flex">
+              <Button variant="ghost" className="hidden sm:flex hover:bg-muted/50 transition-colors">
                 {t("signIn")}
               </Button>
             </Link>
             <Link href="/login">
-              <Button className="shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-shadow duration-300">
+              <Button className="shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 bg-primary hover:bg-primary/90 text-primary-foreground">
                 {t("requestDemo")}
               </Button>
             </Link>
@@ -231,121 +233,99 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden pb-20 pt-32 sm:pb-32 sm:pt-40">
         <div className="absolute inset-0 -z-10">
-          <div className="absolute left-1/4 top-0 h-[600px] w-[600px] rounded-full bg-violet-200/30 blur-3xl dark:bg-violet-900/20 animate-pulse-soft" style={{ animationDelay: "0s" }} />
-          <div className="absolute right-1/4 top-1/4 h-[500px] w-[500px] rounded-full bg-orange-200/30 blur-3xl dark:bg-orange-900/20 animate-pulse-soft" style={{ animationDelay: "1s" }} />
-          <div className="absolute bottom-0 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-blue-200/20 blur-3xl dark:bg-blue-900/10 animate-pulse-soft" style={{ animationDelay: "2s" }} />
+          <div className="absolute left-1/4 top-0 h-[600px] w-[600px] rounded-full bg-primary/10 blur-3xl dark:bg-primary/5 animate-pulse-soft" style={{ animationDelay: "0s" }} />
+          <div className="absolute right-1/4 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/10 blur-3xl dark:bg-accent/5 animate-pulse-soft" style={{ animationDelay: "1s" }} />
+          <div className="absolute bottom-0 left-1/2 h-[700px] w-[700px] -translate-x-1/2 rounded-full bg-secondary/10 blur-3xl dark:bg-secondary/5 animate-pulse-soft" style={{ animationDelay: "2s" }} />
           <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.03] dark:opacity-[0.05]" />
         </div>
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: 0.12 } },
-            }}
-            className="text-center"
-          >
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
-              }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-muted/50 px-4 py-2 shadow-sm"
-            >
-              <Sparkles className="h-4 w-4 text-violet-600" />
-              <span className="text-sm font-medium text-muted-foreground">{t("aiPoweredMaintenance")}</span>
-            </motion.div>
+          <div className="text-center">
+            <BlurFade delay={0.1}>
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 shadow-sm backdrop-blur-md">
+                <Sparkles className="h-4 w-4 text-primary" />
+                <span className="text-sm font-medium text-primary">{t("aiPoweredMaintenance")}</span>
+              </div>
+            </BlurFade>
 
-            <motion.h1
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] } },
-              }}
-              className="mx-auto max-w-4xl text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl leading-[1.1]"
-            >
-              {t("heroTitle")}
-            </motion.h1>
+            <BlurFade delay={0.2}>
+              <h1 className="mx-auto max-w-4xl text-balance-tight text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+                {t("heroTitle")}
+              </h1>
+            </BlurFade>
 
-            <motion.p
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] } },
-              }}
-              className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl"
-            >
-              {t("heroSubtitle")}
-            </motion.p>
+            <BlurFade delay={0.3}>
+              <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground sm:text-xl">
+                {t("heroSubtitle")}
+              </p>
+            </BlurFade>
 
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] } },
-              }}
-              className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
-            >
-              <Link href="/login">
-                <Button size="lg" className="h-12 gap-2 bg-gradient-to-r from-violet-600 to-purple-600 px-8 text-primary-foreground shadow-lg shadow-violet-600/25 hover:shadow-xl hover:shadow-violet-600/30 hover:from-violet-700 hover:to-purple-700 transition-all duration-300">
-                  {t("requestDemo")}
-                  <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Button>
-              </Link>
-              <Link href="/dashboard">
-                <Button size="lg" variant="outline" className="h-12 gap-2 px-8 border-border/60 hover:bg-muted/30 transition-all duration-300">
-                  {t("exploreDashboard")}
-                  <BarChart3 className="h-4 w-4" />
-                </Button>
-              </Link>
-            </motion.div>
+            <BlurFade delay={0.4}>
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Link href="/login">
+                  <ScaleOnHover scale={1.03}>
+                    <Button size="lg" className="h-12 w-full sm:w-auto gap-2 bg-gradient-to-r from-primary to-accent px-8 text-primary-foreground shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300">
+                      {t("requestDemo")}
+                      <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Button>
+                  </ScaleOnHover>
+                </Link>
+                <Link href="/dashboard">
+                  <ScaleOnHover scale={1.03}>
+                    <Button size="lg" variant="outline" className="h-12 w-full sm:w-auto gap-2 px-8 border-border hover:bg-muted transition-all duration-300">
+                      {t("exploreDashboard")}
+                      <BarChart3 className="h-4 w-4" />
+                    </Button>
+                  </ScaleOnHover>
+                </Link>
+              </div>
+            </BlurFade>
 
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.7, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] } },
-              }}
-              className="mt-16 grid grid-cols-2 gap-8 border-t border-border/60 pt-8 sm:grid-cols-4"
-            >
-              {[
-                { value: "500+", label: t("hospitals") },
-                { value: "50,000+", label: t("equipmentManaged") },
-                { value: "99.9%", label: t("uptime") },
-                { value: "40%", label: t("downtimeReduction") },
-              ].map((stat, i) => (
-                <div key={stat.label} className="group">
-                  <div className="text-2xl font-bold tracking-tight text-foreground transition-all duration-300 group-hover:text-primary sm:text-3xl">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
+            <BlurFade delay={0.6}>
+              <div className="mt-16 grid grid-cols-2 gap-6 sm:gap-8 border-t border-border/60 pt-8 sm:grid-cols-4">
+                {[
+                  { value: "500+", label: t("hospitals") },
+                  { value: "50,000+", label: t("equipmentManaged") },
+                  { value: "99.9%", label: t("uptime") },
+                  { value: "40%", label: t("downtimeReduction") },
+                ].map((stat, i) => (
+                  <ScaleOnHover key={stat.label} scale={1.05}>
+                    <div className="group cursor-default">
+                      <div className="text-2xl font-bold tracking-tight text-foreground transition-all duration-300 group-hover:text-primary sm:text-3xl">
+                        {stat.value}
+                      </div>
+                      <div className="text-[11px] sm:text-sm text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80 mt-1">
+                        {stat.label}
+                      </div>
+                    </div>
+                  </ScaleOnHover>
+                ))}
+              </div>
+            </BlurFade>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section id="features" className="border-t border-border/50 bg-muted/30 py-20 sm:py-32">
+      <section id="features" className="border-t border-border/50 bg-muted/20 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
+          <FadeInView className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("features")}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               {t("hospitalGradeMaintenance")}
             </p>
-          </AnimatedSection>
+          </FadeInView>
 
-          <StaggerContainer className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <StaggerContainer className="mt-12 sm:mt-16 grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {features.map((feature, index) => (
-              <motion.div key={feature.title} variants={fadeInUpItem}>
-                <Card className="group h-full cursor-pointer border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-premium-lg hover:border-primary/20">
-                  <CardContent className="flex h-full flex-col p-6">
-                    <div className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} shadow-lg transition-transform duration-300 group-hover:scale-110`}>
-                      <feature.icon className="h-6 w-6 text-primary-foreground" />
+              <motion.div key={feature.title} variants={fadeInUpItem} className="h-full">
+                <Card variant="glass" hover="lift" className="group h-full cursor-pointer flex flex-col">
+                  <CardContent className="flex flex-col p-4 sm:p-5 flex-1">
+                    <div className={`mb-3 inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} shadow-sm transition-transform duration-300 group-hover:scale-110`}>
+                      <feature.icon className="h-5 w-5 sm:h-6 sm:w-6 text-primary-foreground" />
                     </div>
-                    <h3 className="mb-2 font-semibold text-foreground">{feature.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
+                    <h3 className="mb-1.5 font-semibold text-foreground text-sm sm:text-base leading-tight">{feature.title}</h3>
+                    <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground line-clamp-3 sm:line-clamp-none">{feature.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -355,36 +335,36 @@ export default function LandingPage() {
       </section>
 
       {/* KPI Section */}
-      <section id="kpis" className="py-20 sm:py-32">
+      <section id="kpis" className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
+          <FadeInView className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("kpiPreview")}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               {t("trackMetrics")}
             </p>
-          </AnimatedSection>
+          </FadeInView>
 
-          <StaggerContainer className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerContainer className="mt-12 sm:mt-16 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
             {kpis.map((kpi, index) => (
               <motion.div key={kpi.label} variants={fadeInUpItem}>
-                <Card className="group overflow-hidden border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-2">
-                        <p className="text-sm font-medium text-muted-foreground">{kpi.fullLabel}</p>
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">{kpi.value}</span>
-                          <span className="text-sm text-muted-foreground">{kpi.unit}</span>
+                <Card variant="default" hover="glow" className="kpi-glow group h-full">
+                  <CardContent className="p-4 sm:p-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="space-y-1.5 flex-1">
+                        <p className="text-[11px] sm:text-sm font-medium text-muted-foreground leading-tight">{kpi.fullLabel}</p>
+                        <div className="flex items-baseline gap-1 sm:gap-2">
+                          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">{kpi.value}</span>
+                          <span className="text-[10px] sm:text-sm text-muted-foreground">{kpi.unit}</span>
                         </div>
-                        <div className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium transition-all duration-300 group-hover:scale-105 ${
+                        <div className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-xs font-medium transition-transform duration-300 group-hover:scale-105 origin-left ${
                           kpi.trend.startsWith("+") ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400" : "bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400"
                         }`}>
-                          {kpi.trend.startsWith("+") ? <TrendingUp className="h-3 w-3" /> : <TrendingUp className="h-3 w-3 rotate-180" />}
+                          {kpi.trend.startsWith("+") ? <TrendingUp className="h-2.5 w-2.5 sm:h-3 sm:w-3" /> : <TrendingUp className="h-2.5 w-2.5 sm:h-3 sm:w-3 rotate-180" />}
                           {kpi.trend}
                         </div>
                       </div>
-                      <div className={`rounded-xl p-3 ${kpi.bgColor} dark:bg-opacity-20 transition-all duration-300 group-hover:scale-110 group-hover:shadow-md`}>
-                        <kpi.icon className={`h-6 w-6 ${kpi.color}`} />
+                      <div className={`hidden sm:flex rounded-xl p-2.5 sm:p-3 ${kpi.bgColor} transition-transform duration-300 group-hover:scale-110 group-hover:shadow-sm`}>
+                        <kpi.icon className={`h-5 w-5 sm:h-6 sm:w-6 ${kpi.color}`} />
                       </div>
                     </div>
                   </CardContent>
@@ -396,30 +376,30 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="border-t border-border/50 bg-muted/30 py-20 sm:py-32">
+      <section id="testimonials" className="border-t border-border/50 bg-muted/20 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <AnimatedSection className="text-center">
+          <FadeInView className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t("testimonials")}</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               {t("trustedByLeading")}
             </p>
-          </AnimatedSection>
+          </FadeInView>
 
-          <StaggerContainer className="mt-16 grid gap-6 lg:grid-cols-3">
+          <StaggerContainer className="mt-12 sm:mt-16 flex overflow-x-auto snap-x snap-mandatory gap-4 pb-8 -mx-4 px-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:overflow-visible sm:px-0 sm:mx-0 sm:pb-0 scrollbar-hide">
             {testimonials.map((testimonial, index) => (
-              <motion.div key={testimonial.author} variants={fadeInUpItem}>
-                <Card className="group h-full border-border/50 bg-card/60 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg hover:border-primary/20">
-                  <CardContent className="flex h-full flex-col p-6">
+              <motion.div key={testimonial.author} variants={fadeInUpItem} className="min-w-[280px] sm:min-w-0 snap-center h-full">
+                <Card variant="glass" hover="lift" className="group h-full flex flex-col">
+                  <CardContent className="flex h-full flex-col p-5 sm:p-6">
                     <div className="mb-4 flex gap-1">
                       {[...Array(5)].map((_, i) => (
-                        <Sparkles key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400 transition-all duration-300 group-hover:scale-110" style={{ transitionDelay: `${i * 50}ms` }} />
+                        <Sparkles key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-yellow-400 text-yellow-400 transition-all duration-300 group-hover:scale-110 group-hover:text-yellow-300" style={{ transitionDelay: `${i * 50}ms` }} />
                       ))}
                     </div>
-                    <p className="flex-1 leading-relaxed text-muted-foreground">&ldquo;{testimonial.quote}&rdquo;</p>
-                    <div className="mt-6 border-t border-border/50 pt-4">
-                      <p className="font-semibold text-foreground">{testimonial.author}</p>
-                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                      <p className="text-sm font-medium text-primary">{testimonial.hospital}</p>
+                    <p className="flex-1 leading-relaxed text-muted-foreground text-sm sm:text-base">&ldquo;{testimonial.quote}&rdquo;</p>
+                    <div className="mt-5 sm:mt-6 border-t border-border/50 pt-4">
+                      <p className="font-semibold text-foreground text-sm sm:text-base">{testimonial.author}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground">{testimonial.role}</p>
+                      <p className="text-xs sm:text-sm font-medium text-primary mt-0.5">{testimonial.hospital}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -430,44 +410,50 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 sm:py-32">
+      <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-600 to-purple-600 px-8 py-16 text-center shadow-2xl shadow-violet-600/25 sm:px-16 sm:py-24">
-            <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
-            <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-            <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-            <div className="relative">
-              <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl">
-                {t("readyToTransform")}
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
-                {t("joinHospitals")}
-              </p>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Link href="/login">
-                  <Button size="lg" className="h-12 gap-2 bg-white px-8 text-violet-600 shadow-lg hover:bg-white/90 hover:shadow-xl transition-all duration-300">
-                    {t("requestDemo")}
-                    <ChevronRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link href="/dashboard">
-                  <Button size="lg" variant="outline" className="h-12 gap-2 border-white/30 px-8 text-primary-foreground hover:bg-white/10 hover:border-white/50 transition-all duration-300">
-                    {t("exploreDashboard")}
-                  </Button>
-                </Link>
+          <FadeInView>
+            <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary via-primary/90 to-accent px-6 py-12 text-center shadow-2xl shadow-primary/20 sm:px-16 sm:py-20 transition-transform duration-500 hover:scale-[1.01]">
+              <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
+              <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/10 blur-3xl animate-pulse-soft" />
+              <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-white/10 blur-3xl animate-pulse-soft" style={{ animationDelay: "1.5s" }} />
+              <div className="relative">
+                <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl text-balance">
+                  {t("readyToTransform")}
+                </h2>
+                <p className="mx-auto mt-4 max-w-xl text-base sm:text-lg leading-relaxed text-primary-foreground/90 text-balance">
+                  {t("joinHospitals")}
+                </p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <Link href="/login" className="w-full sm:w-auto">
+                    <ScaleOnHover scale={1.05}>
+                      <Button size="lg" className="h-12 w-full gap-2 bg-white px-8 text-primary font-semibold shadow-lg hover:bg-white/95 hover:shadow-xl transition-all duration-300">
+                        {t("requestDemo")}
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </ScaleOnHover>
+                  </Link>
+                  <Link href="/dashboard" className="w-full sm:w-auto">
+                    <ScaleOnHover scale={1.05}>
+                      <Button size="lg" variant="outline" className="h-12 w-full gap-2 border-white/40 px-8 text-primary-foreground hover:bg-white/10 hover:border-white/60 transition-all duration-300">
+                        {t("exploreDashboard")}
+                      </Button>
+                    </ScaleOnHover>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </FadeInView>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-border/50 bg-muted/30 py-12">
+      <footer className="border-t border-border/50 bg-muted/20 py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 shadow-lg shadow-violet-600/20">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/20">
                   <Heart className="h-5 w-5 text-primary-foreground" />
                 </div>
                 <span className="text-xl font-bold tracking-tight text-foreground">

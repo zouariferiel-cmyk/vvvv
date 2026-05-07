@@ -140,7 +140,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-3" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="space-y-4" dir={isRTL ? "rtl" : "ltr"}>
       {/* Header */}
       <AnimatedSection className={cn("flex items-center justify-between gap-3 flex-wrap", isRTL ? "flex-row-reverse" : "")}>
         <div className={cn("flex items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
@@ -168,7 +168,7 @@ export default function DashboardPage() {
 
       {/* KPI Cards */}
       {(isManager || isFinance) && (
-        <StaggerContainer className="grid gap-2.5 grid-cols-2 lg:grid-cols-4">
+        <StaggerContainer className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-4">
           {[
             { label: isFinance ? t("totalAssets") : t("totalEquipment"), value: stats?.totalEquipment, icon: Cpu, color: "text-primary", bg: "bg-primary/10" },
             { label: t("activeWorkOrders"), value: stats?.activeWorkOrders, icon: Wrench, color: "text-info", bg: "bg-info/10" },
@@ -176,18 +176,17 @@ export default function DashboardPage() {
             { label: isFinance ? t("monthSpend") : t("criticalAlerts"), value: isFinance ? `${Number(stats?.monthlySpend ?? 0).toLocaleString('fr-DZ', { maximumFractionDigits: 0 })} DA` : stats?.criticalAlerts, icon: isFinance ? DollarSign : Zap, color: "text-destructive", bg: "bg-destructive/10" },
           ].map((kpi, i) => (
             <motion.div key={kpi.label} variants={fadeInUpItem}>
-              <Card className="kpi-card kpi-glow border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-                <CardContent className="p-3">
-                  <div className={cn("flex items-center justify-between gap-2", isRTL ? "flex-row-reverse" : "")}>
-                    <div className={cn("min-w-0", isRTL ? "text-right" : "")}>
-                      <p className="text-[9px] font-medium text-muted-foreground uppercase tracking-wider truncate">{kpi.label}</p>
-                      <p className="text-xl font-bold tracking-tight text-foreground mt-0.5">{kpi.value ?? '—'}</p>
+              <Card variant="glass" hover="lift" className="h-full">
+                <CardContent className="p-4">
+                  <div className={cn("flex items-center justify-between gap-3", isRTL ? "flex-row-reverse" : "")}>
+                    <div className={cn("min-w-0 flex-1", isRTL ? "text-right" : "")}>
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{kpi.label}</p>
+                      <p className="text-2xl font-bold tracking-tight text-foreground">{kpi.value ?? '—'}</p>
                     </div>
-                    <div className={cn("p-2 rounded-xl shrink-0 transition-all duration-300 group-hover:scale-110", kpi.bg)}>
-                      <kpi.icon className={cn("h-4 w-4", kpi.color)} />
+                    <div className={cn("p-2.5 rounded-xl shrink-0 transition-transform duration-300 group-hover:scale-110", kpi.bg)}>
+                      <kpi.icon className={cn("h-5 w-5", kpi.color)} />
                     </div>
                   </div>
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </CardContent>
               </Card>
             </motion.div>
@@ -203,12 +202,12 @@ export default function DashboardPage() {
             { label: t("equipmentAccess"), value: stats?.totalEquipment, icon: Cpu, color: "text-primary", bg: "bg-primary/10" },
           ].map((kpi, i) => (
             <motion.div key={kpi.label} variants={fadeInUpItem}>
-              <Card className="kpi-card kpi-glow border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-                <CardContent className={cn("p-2.5 flex items-center gap-2.5", isRTL ? "flex-row-reverse text-right" : "")}>
-                  <div className={cn("p-2 rounded-xl shrink-0", kpi.bg)}><kpi.icon className={cn("h-4 w-4", kpi.color)} /></div>
+              <Card variant="glass" hover="lift" className="h-full">
+                <CardContent className={cn("p-4 flex items-center gap-3", isRTL ? "flex-row-reverse text-right" : "")}>
+                  <div className={cn("p-2.5 rounded-xl shrink-0", kpi.bg)}><kpi.icon className={cn("h-5 w-5", kpi.color)} /></div>
                   <div className="min-w-0">
-                    <p className="text-[9px] text-muted-foreground uppercase tracking-wider truncate">{kpi.label}</p>
-                    <p className="text-lg font-bold tracking-tight">{kpi.value}</p>
+                    <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{kpi.label}</p>
+                    <p className="text-2xl font-bold tracking-tight">{kpi.value}</p>
                   </div>
                 </CardContent>
               </Card>
@@ -219,8 +218,8 @@ export default function DashboardPage() {
 
       {/* Charts */}
       {(isManager || isFinance) && (
-        <AnimatedSection className="grid gap-2.5 lg:grid-cols-5">
-          <Card className="lg:col-span-3 border-border/50 shadow-sm">
+        <AnimatedSection className="grid gap-2 sm:gap-3 lg:grid-cols-5">
+          <Card variant="glass" className="lg:col-span-3">
             <CardHeader className="pb-2">
               <div className={cn("flex items-center justify-between", isRTL ? "flex-row-reverse" : "")}>
                 <CardTitle className="text-xs font-semibold tracking-tight">{isFinance ? t("expenseTrend") : t("availabilityTrend")}</CardTitle>
@@ -251,7 +250,7 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
 
-          <Card className="lg:col-span-2 border-border/50 shadow-sm">
+          <Card variant="glass" className="lg:col-span-2">
             <CardHeader className="pb-2">
               <CardTitle className={cn("text-xs font-semibold tracking-tight", isRTL ? "text-right" : "")}>
                 {isFinance ? t("budgetAllocation") : t("maintenanceDistribution")}
@@ -308,9 +307,9 @@ export default function DashboardPage() {
       )}
 
       {/* Claims + Work Orders */}
-      <AnimatedSection className="grid gap-2.5 lg:grid-cols-2">
+      <AnimatedSection className="grid gap-2 sm:gap-3 lg:grid-cols-2">
         {isTechnician ? (
-          <Card className="h-full border-border/50 shadow-sm">
+          <Card variant="glass" hover="glow" className="h-full">
             <CardHeader className={cn("flex flex-row items-center justify-between py-2.5", isRTL ? "flex-row-reverse" : "")}>
               <CardTitle className="text-xs font-semibold tracking-tight">{t("myPendingWork")}</CardTitle>
               <Button variant="ghost" size="sm" className="h-5 text-[10px] hover:bg-primary/10" asChild>
@@ -338,7 +337,7 @@ export default function DashboardPage() {
             </CardContent>
           </Card>
         ) : !isFinance && (
-          <Card className="border-border/50 shadow-sm">
+          <Card variant="glass" hover="glow">
             <CardHeader className={cn("flex flex-row items-center justify-between py-2.5", isRTL ? "flex-row-reverse" : "")}>
               <CardTitle className="text-xs font-semibold tracking-tight">{t("recentClaims")}</CardTitle>
               <Button variant="ghost" size="sm" className="h-5 text-[10px] hover:bg-primary/10" asChild>
@@ -367,7 +366,7 @@ export default function DashboardPage() {
           </Card>
         )}
 
-        <Card className={cn("border-border/50 shadow-sm", isFinance ? "lg:col-span-2" : "")}>
+        <Card variant="glass" hover="glow" className={cn(isFinance ? "lg:col-span-2" : "")}>
           <CardHeader className={cn("flex flex-row items-center justify-between py-2.5", isRTL ? "flex-row-reverse" : "")}>
             <CardTitle className="text-xs font-semibold tracking-tight">{isFinance ? t("criticalRequests") : t("recentWorkOrders")}</CardTitle>
             <Button variant="ghost" size="sm" className="h-5 text-[10px] hover:bg-primary/10" asChild>
@@ -400,8 +399,8 @@ export default function DashboardPage() {
       </AnimatedSection>
 
       {/* Activity + Bottom Widgets */}
-      <AnimatedSection className="grid gap-2.5 lg:grid-cols-3">
-        <Card className={cn("border-border/50 shadow-sm", isManager ? "" : "lg:col-span-2")}>
+      <AnimatedSection className="grid gap-2 sm:gap-3 lg:grid-cols-3">
+        <Card variant="glass" className={cn(isManager ? "" : "lg:col-span-2")}>
           <CardHeader className={cn("flex flex-row items-center justify-between py-2.5", isRTL ? "flex-row-reverse" : "")}>
             <CardTitle className={cn("flex items-center gap-1.5 text-xs font-semibold tracking-tight", isRTL ? "flex-row-reverse" : "")}>
               <Activity className="h-3.5 w-3.5 text-primary" /> {t("activity")}
@@ -419,7 +418,7 @@ export default function DashboardPage() {
         </Card>
 
         {isManager && (
-          <Card className="h-full border-border/50 shadow-sm">
+          <Card variant="glass" className="h-full">
             <CardHeader className={cn("py-2.5", isRTL ? "text-right" : "")}>
               <CardTitle className={cn("flex items-center gap-1.5 text-xs font-semibold tracking-tight", isRTL ? "flex-row-reverse" : "")}>
                 <BarChart3 className="h-3.5 w-3.5 text-info" /> {t("technicianWorkload")}
@@ -450,7 +449,7 @@ export default function DashboardPage() {
           </Card>
         )}
 
-        <Card className="h-full border-border/50 shadow-sm">
+        <Card variant="glass" className="h-full">
           <CardHeader className={cn("py-2.5", isRTL ? "text-right" : "")}>
             <CardTitle className="text-xs font-semibold tracking-tight">{t("quickActions")}</CardTitle>
           </CardHeader>

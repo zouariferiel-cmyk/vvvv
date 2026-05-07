@@ -345,8 +345,8 @@ export default function InventoryPage() {
   return (
     <div className="flex-1 space-y-4 p-4 md:p-8 pt-6" dir={isRTL ? "rtl" : "ltr"}>
       {/* KPIs */}
-      <motion.div variants={fadeInUp} initial="initial" animate="animate" className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-none bg-card/50 backdrop-blur-sm ring-1 ring-border">
+      <motion.div variants={fadeInUp} initial="initial" animate="animate" className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-4">
+        <Card variant="glass" hover="lift" className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('totalItems')}</CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
@@ -356,7 +356,7 @@ export default function InventoryPage() {
             <p className="text-xs text-muted-foreground">{t('activeInventory')}</p>
           </CardContent>
         </Card>
-        <Card className="border-none bg-card/50 backdrop-blur-sm ring-1 ring-border">
+        <Card variant="glass" hover="lift" className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('lowStock')}</CardTitle>
             <AlertTriangle className="h-4 w-4 text-amber-500" />
@@ -368,7 +368,7 @@ export default function InventoryPage() {
             <p className="text-xs text-muted-foreground">{t('requiresRestock')}</p>
           </CardContent>
         </Card>
-        <Card className="border-none bg-card/50 backdrop-blur-sm ring-1 ring-border">
+        <Card variant="glass" hover="lift" className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('outOfStock')}</CardTitle>
             <TrendingDown className="h-4 w-4 text-rose-500" />
@@ -380,7 +380,7 @@ export default function InventoryPage() {
             <p className="text-xs text-muted-foreground">{t('immediateAction')}</p>
           </CardContent>
         </Card>
-        <Card className="border-none bg-card/50 backdrop-blur-sm ring-1 ring-border">
+        <Card variant="glass" hover="lift" className="h-full">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">{t('totalValuation')}</CardTitle>
             <DollarSign className="h-4 w-4 text-emerald-500" />
@@ -449,7 +449,7 @@ export default function InventoryPage() {
       )}
 
       {/* Main Content */}
-      <Card className="border-none bg-card/50 backdrop-blur-sm ring-1 ring-border">
+      <Card variant="glass" className="overflow-hidden">
         <CardHeader className="flex flex-row items-center justify-between flex-wrap gap-4">
           <div>
             <CardTitle>{t('inventory')}</CardTitle>
@@ -460,14 +460,17 @@ export default function InventoryPage() {
                 <Search className={cn("absolute top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground", isRTL ? "right-3" : "left-3")} />
                 <Input 
                   placeholder={t('searchByNameOrSKU')} 
-                  className={cn("w-[250px] bg-background/50", isRTL ? "pr-9" : "pl-9")} 
+                  className={cn("w-[250px] h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30 focus:border-primary/30 focus:bg-background transition-colors", isRTL ? "pr-9" : "pl-9")} 
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
              </div>
              <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" size="icon"><Filter className="h-4 w-4" /></Button>
+                  <Button variant="outline" size="sm" className="h-8 gap-1.5 bg-muted/20 border-transparent hover:bg-muted/30 text-[13px]">
+                    <Filter className="h-3 w-3" />
+                    {categoryFilter === 'all' ? t('allCategories') : categoryFilter}
+                  </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align={isRTL ? "start" : "end"} className="w-48">
                   <DropdownMenuItem onClick={() => setCategoryFilter("all")} className={categoryFilter === "all" ? "bg-muted font-bold" : ""}>

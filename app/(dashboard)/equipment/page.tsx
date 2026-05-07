@@ -962,7 +962,7 @@ export default function EquipmentPage() {
   )
 
   return (
-    <div className="space-y-3" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="space-y-4" dir={isRTL ? "rtl" : "ltr"}>
       {/* Header */}
       <AnimatedSection className={cn("flex items-center justify-between gap-3 flex-wrap", isRTL && "flex-row-reverse")}>
         <div className={cn("flex items-center gap-2", isRTL && "flex-row-reverse")}>
@@ -986,17 +986,17 @@ export default function EquipmentPage() {
       </AnimatedSection>
 
       {/* Stats Cards with entrance animations */}
-      <StaggerContainer className="grid gap-2.5 grid-cols-3">
+      <StaggerContainer className="grid gap-2 sm:gap-3 grid-cols-1 md:grid-cols-3">
         {stats.map((stat, i) => (
           <motion.div key={stat.label} variants={fadeInUpItem}>
-            <Card className="kpi-card kpi-glow border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-              <CardContent className={cn("flex items-center gap-3 p-3", isRTL && "flex-row-reverse")}>
-                <div className={cn("rounded-xl p-2.5 shrink-0", stat.bgColor)}>
-                  <stat.icon className={cn("h-4 w-4", stat.color)} />
+            <Card variant="glass" hover="lift" className="h-full">
+              <CardContent className={cn("flex items-center gap-3 p-4", isRTL && "flex-row-reverse")}>
+                <div className={cn("rounded-xl p-2.5 shrink-0 transition-transform duration-300 group-hover:scale-110", stat.bgColor)}>
+                  <stat.icon className={cn("h-5 w-5", stat.color)} />
                 </div>
-                <div className={cn("min-w-0", isRTL && "text-right")}>
-                  <p className="text-[9px] font-medium text-muted-foreground uppercase tracking-wider truncate">{stat.label}</p>
-                  <p className="text-xl font-bold tracking-tight text-foreground">{stat.value}</p>
+                <div className={cn("min-w-0 flex-1", isRTL && "text-right")}>
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{stat.label}</p>
+                  <p className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</p>
                 </div>
               </CardContent>
             </Card>
@@ -1550,21 +1550,21 @@ export default function EquipmentPage() {
 
         <TabsContent value="list" className="space-y-3">
           {/* Stats - Compact */}
-          <div className="grid gap-2 grid-cols-3">
+          <div className="grid gap-2 sm:gap-3 grid-cols-1 md:grid-cols-3">
             {stats.map((stat) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                <Card>
-                  <CardContent className={cn("flex items-center gap-2 p-2.5", isRTL && "flex-row-reverse")}>
-                    <div className={cn("rounded p-1.5", stat.bgColor)}>
-                      <stat.icon className={cn("h-4 w-4", stat.color)} />
+                <Card variant="glass" hover="lift" className="h-full">
+                  <CardContent className={cn("flex items-center gap-3 p-4", isRTL && "flex-row-reverse")}>
+                    <div className={cn("rounded-xl p-2.5 shrink-0 transition-transform duration-300 hover:scale-110", stat.bgColor)}>
+                      <stat.icon className={cn("h-5 w-5", stat.color)} />
                     </div>
-                    <div className={cn("min-w-0", isRTL && "text-right")}>
-                      <p className="text-[9px] text-muted-foreground uppercase truncate">{stat.label}</p>
-                      <p className="text-lg font-bold text-foreground">{stat.value}</p>
+                    <div className={cn("min-w-0 flex-1", isRTL && "text-right")}>
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{stat.label}</p>
+                      <p className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -1574,17 +1574,17 @@ export default function EquipmentPage() {
 
           {/* Filters - Compact */}
           <div className={cn("flex flex-wrap items-center gap-2", isRTL ? "flex-row-reverse" : "")}>
-            <div className="relative flex-1 min-w-48">
-              <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRTL ? "right-2" : "left-2")} />
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRTL ? "right-3" : "left-3")} />
               <Input
                 placeholder={t('searchEquipment')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={cn("h-7 text-xs", isRTL ? "pr-7 text-right" : "pl-7")}
+                className={cn("h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30 focus:border-primary/30 focus:bg-background transition-colors", isRTL ? "pr-9 text-right" : "pl-9")}
               />
             </div>
             <Select value={classificationFilter} onValueChange={setClassificationFilter}>
-              <SelectTrigger className="w-28 h-7 text-xs" dir={isRTL ? "rtl" : "ltr"}>
+              <SelectTrigger className="w-[140px] h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectValue placeholder={t("classification")} />
               </SelectTrigger>
               <SelectContent dir={isRTL ? "rtl" : "ltr"}>
@@ -1595,7 +1595,7 @@ export default function EquipmentPage() {
               </SelectContent>
             </Select>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-28 h-7 text-xs" dir={isRTL ? "rtl" : "ltr"}>
+              <SelectTrigger className="w-[140px] h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30" dir={isRTL ? "rtl" : "ltr"}>
                 <SelectValue placeholder={t("status")} />
               </SelectTrigger>
               <SelectContent dir={isRTL ? "rtl" : "ltr"}>
@@ -1608,7 +1608,7 @@ export default function EquipmentPage() {
           </div>
 
           {/* Table */}
-          <Card>
+          <Card variant="glass" className="overflow-hidden">
             <CardContent className="p-0">
               <ResponsiveDataTable
                 columns={columns}

@@ -211,18 +211,19 @@ export function DashboardSidebar() {
               const parentActive = isParentActive(item.children)
 
               return (
-                <div key={item.label}>
+                <div key={item.label} className="border-b border-sidebar-border/30 pb-1 mb-1 last:border-0 last:pb-0 last:mb-0">
                   <button
                     onClick={() => toggleExpanded(item.label)}
+                    title={collapsed ? item.label : undefined}
                     className={cn(
-                      "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
+                      "flex w-full items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200 group",
                       parentActive
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                        ? "bg-sidebar-primary/10 text-sidebar-primary shadow-[inset_2px_0_0_0_var(--color-primary)]"
+                        : "text-sidebar-foreground hover:bg-sidebar-accent/30 hover:shadow-[inset_2px_0_0_0_var(--color-primary)]"
                     )}
                   >
-                    <div className="flex items-center gap-2">
-                      <item.icon className="h-3.5 w-3.5 shrink-0" />
+                    <div className="flex items-center gap-2.5">
+                      <item.icon className={cn("h-4 w-4 shrink-0 transition-transform duration-200", !parentActive && "group-hover:scale-110 text-muted-foreground group-hover:text-primary")} />
                       {!collapsed && <span className="truncate">{item.label}</span>}
                     </div>
                     {!collapsed && (
@@ -253,13 +254,14 @@ export function DashboardSidebar() {
                               key={child.href}
                               href={child.href}
                               className={cn(
-                                "flex items-center gap-2 rounded-md px-2 py-1 text-[11px] transition-all duration-200",
+                                "flex items-center gap-2.5 rounded-md px-2.5 py-1 text-[12px] transition-all duration-200 group",
                                 isActive(child.href)
-                                  ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-                                  : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                                  ? "bg-sidebar-primary/10 text-sidebar-primary font-semibold"
+                                  : "text-sidebar-foreground hover:bg-sidebar-accent/40"
                               )}
+                              title={collapsed ? child.label : undefined}
                             >
-                              {child.icon && <child.icon className="h-3 w-3 shrink-0" />}
+                              {child.icon && <child.icon className={cn("h-3.5 w-3.5 shrink-0", !isActive(child.href) && "text-muted-foreground group-hover:text-foreground")} />}
                               <span className="truncate">{child.label}</span>
                             </Link>
                           )
@@ -272,39 +274,41 @@ export function DashboardSidebar() {
             }
 
             return (
-              <Link
-                key={item.href}
-                href={item.href!}
-                className={cn(
-                  "flex items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
-                  isActive(item.href!)
-                    ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
-                )}
-              >
-                <div className="flex items-center gap-2">
-                  <div className="relative">
-                    <item.icon className="h-3.5 w-3.5 shrink-0" />
-                    {collapsed && item.href === '/meters' && meterAlertCount > 0 && (
-                      <div className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white">
-                        {meterAlertCount > 9 ? '9+' : meterAlertCount}
-                      </div>
-                    )}
+              <div key={item.href} className="border-b border-sidebar-border/30 pb-1 mb-1 last:border-0 last:pb-0 last:mb-0">
+                <Link
+                  href={item.href!}
+                  title={collapsed ? item.label : undefined}
+                  className={cn(
+                    "flex items-center justify-between rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200 group",
+                    isActive(item.href!)
+                      ? "bg-sidebar-primary/10 text-sidebar-primary shadow-[inset_2px_0_0_0_var(--color-primary)]"
+                      : "text-sidebar-foreground hover:bg-sidebar-accent/30 hover:shadow-[inset_2px_0_0_0_var(--color-primary)]"
+                  )}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className="relative">
+                      <item.icon className={cn("h-4 w-4 shrink-0 transition-transform duration-200", !isActive(item.href!) && "group-hover:scale-110 text-muted-foreground group-hover:text-primary")} />
+                      {collapsed && item.href === '/meters' && meterAlertCount > 0 && (
+                        <div className="absolute -right-1 -top-1 flex h-3 w-3 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white shadow-sm ring-1 ring-background">
+                          {meterAlertCount > 9 ? '9+' : meterAlertCount}
+                        </div>
+                      )}
+                    </div>
+                    {!collapsed && <span className="truncate">{item.label}</span>}
                   </div>
-                  {!collapsed && <span className="truncate">{item.label}</span>}
-                </div>
                 {!collapsed && item.href === '/meters' && meterAlertCount > 0 && (
                   <div className="flex items-center gap-1">
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
-                      className="flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white"
+                      className="flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white shadow-sm"
                     >
                       {meterAlertCount > 99 ? '99+' : meterAlertCount}
                     </motion.div>
                   </div>
                 )}
-              </Link>
+                </Link>
+              </div>
             )
           })}
         </nav>
@@ -314,15 +318,16 @@ export function DashboardSidebar() {
       <div className="border-t border-sidebar-border p-2">
         <Link
           href="/settings"
+          title={collapsed ? t("settings") : undefined}
           className={cn(
-            "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium transition-all duration-200",
+            "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-all duration-200 group",
             isActive("/settings")
-              ? "bg-sidebar-primary text-sidebar-primary-foreground shadow-sm"
-              : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+              ? "bg-sidebar-primary/10 text-sidebar-primary shadow-[inset_2px_0_0_0_var(--color-primary)]"
+              : "text-sidebar-foreground hover:bg-sidebar-accent/30 hover:shadow-[inset_2px_0_0_0_var(--color-primary)]"
           )}
         >
-          <Settings className="h-3.5 w-3.5 shrink-0" />
-          {!collapsed && <span>{t("settings")}</span>}
+          <Settings className={cn("h-4 w-4 shrink-0 transition-transform duration-200", !isActive("/settings") && "group-hover:scale-110 text-muted-foreground group-hover:text-primary")} />
+          {!collapsed && <span className="truncate">{t("settings")}</span>}
         </Link>
       </div>
     </div>
@@ -343,7 +348,7 @@ export function DashboardSidebar() {
             <Menu className="h-4 w-4" />
           </Button>
         </SheetTrigger>
-        <SheetContent side={isRtl ? "right" : "left"} className="w-52 p-0">
+        <SheetContent side={isRtl ? "right" : "left"} className="w-[220px] p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation</SheetTitle>
             <SheetDescription>Dashboard navigation menu</SheetDescription>
@@ -357,8 +362,8 @@ export function DashboardSidebar() {
   return (
     <aside
       className={cn(
-        "sticky top-0 z-40 flex h-screen flex-col border-sidebar-border bg-sidebar transition-all duration-200 shrink-0",
-        collapsed ? "w-12" : "w-52",
+        "sticky top-0 z-40 flex h-screen flex-col border-sidebar-border bg-sidebar transition-all duration-300 shrink-0",
+        collapsed ? "w-[56px]" : "w-[220px]",
         isRtl ? "border-l" : "border-r"
       )}
     >

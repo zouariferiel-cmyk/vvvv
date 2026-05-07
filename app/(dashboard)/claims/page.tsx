@@ -370,7 +370,7 @@ export default function ClaimsPage() {
   }, [stats, rows, language])
 
   return (
-    <div className="space-y-3" dir={isRTL ? "rtl" : "ltr"}>
+    <div className="space-y-4" dir={isRTL ? "rtl" : "ltr"}>
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <h1 className="text-base font-semibold text-foreground">{t("claimsList")}</h1>
         <div className="flex gap-1.5">
@@ -400,34 +400,36 @@ export default function ClaimsPage() {
         </TabsList>
 
         <TabsContent value="list" className="space-y-3">
-          <div className="grid gap-2 grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-4">
             {kpis.map((stat) => (
-              <Card key={stat.label}>
-                <CardContent className="flex items-center gap-2 p-2.5">
-                  <div className={`rounded p-1.5 ${stat.bgColor}`}>
-                    <stat.icon className={`h-4 w-4 ${stat.color}`} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[9px] text-muted-foreground uppercase truncate">{stat.label}</p>
-                    <p className="text-lg font-bold text-foreground">{stat.value}</p>
-                  </div>
-                </CardContent>
-              </Card>
+              <motion.div key={stat.label} variants={fadeInUpItem} initial="initial" animate="animate">
+                <Card variant="glass" hover="lift" className="h-full">
+                  <CardContent className="flex items-center gap-3 p-4">
+                    <div className={`rounded-xl p-2.5 shrink-0 transition-transform duration-300 hover:scale-110 ${stat.bgColor}`}>
+                      <stat.icon className={`h-5 w-5 ${stat.color}`} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{stat.label}</p>
+                      <p className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-48">
-              <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRTL ? "right-2" : "left-2")} />
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRTL ? "right-3" : "left-3")} />
               <Input
                 placeholder={t('searchClaims')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={cn("h-7 text-xs", isRTL ? "pr-7" : "pl-7")}
+                className={cn("h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30 focus:border-primary/30 focus:bg-background transition-colors", isRTL ? "pr-9" : "pl-9")}
               />
             </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-28 h-7 text-xs">
+              <SelectTrigger className="w-[140px] h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30">
                 <SelectValue placeholder={t("status")} />
               </SelectTrigger>
               <SelectContent>
@@ -441,7 +443,7 @@ export default function ClaimsPage() {
               </SelectContent>
             </Select>
             <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-              <SelectTrigger className="w-24 h-7 text-xs">
+              <SelectTrigger className="w-[140px] h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30">
                 <SelectValue placeholder={t("priority")} />
               </SelectTrigger>
               <SelectContent>
@@ -456,7 +458,7 @@ export default function ClaimsPage() {
 
           {error && <p className="text-sm text-destructive">{error}</p>}
 
-          <Card>
+          <Card variant="glass" className="overflow-hidden">
             <CardContent className="p-0">
               <ResponsiveDataTable
                 columns={columns}

@@ -80,7 +80,7 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col lg:flex-row">
       {/* Left Side - Marketing/Illustration */}
-      <div className="relative hidden w-full overflow-hidden bg-gradient-to-br from-violet-600 via-purple-600 to-indigo-700 lg:flex lg:w-1/2">
+      <div className="relative hidden w-full overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-accent lg:flex lg:w-1/2">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-white/10 blur-3xl animate-pulse-soft" />
           <div className="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl animate-pulse-soft" style={{ animationDelay: "2s" }} />
@@ -145,22 +145,23 @@ export default function LoginPage() {
             >
               <div className="grid grid-cols-3 gap-4">
                 {[
-                  { icon: CheckCircle2, value: "98.5%", label: t('availability'), color: "text-emerald-300" },
-                  { icon: Activity, value: "156", label: t('equipment'), color: "text-blue-300" },
-                  { icon: Wrench, value: "24", label: t('activeWOs'), color: "text-orange-300" },
+                  { icon: CheckCircle2, value: "98.5%", label: t('availability'), color: "text-emerald-300", delay: "0s" },
+                  { icon: Activity, value: "156", label: t('equipment'), color: "text-blue-300", delay: "0.5s" },
+                  { icon: Wrench, value: "24", label: t('activeWOs'), color: "text-orange-300", delay: "1s" },
                 ].map((stat, i) => (
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, y: 20, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ delay: 0.5 + i * 0.1, duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                    className="group rounded-2xl bg-white/10 p-4 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:bg-white/20 hover:scale-[1.02]"
+                    className="group rounded-2xl bg-white/10 p-4 backdrop-blur-sm border border-white/10 transition-all duration-300 hover:bg-white/20 hover:scale-[1.02] animate-float"
+                    style={{ animationDelay: stat.delay }}
                   >
                     <div className="flex h-full flex-col justify-between">
                       <stat.icon className={`h-8 w-8 ${stat.color} transition-transform duration-300 group-hover:scale-110`} />
                       <div className="mt-3">
                         <div className="text-2xl font-bold tracking-tight text-primary-foreground">{stat.value}</div>
-                        <div className="text-xs text-primary-foreground/70">{stat.label}</div>
+                        <div className="text-xs text-primary-foreground/70 text-balance-tight">{stat.label}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -187,7 +188,7 @@ export default function LoginPage() {
         {/* Top Bar */}
         <div className="flex items-center justify-between p-4 sm:p-6 lg:p-8">
           <Link href="/" className="flex items-center gap-2 lg:hidden group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-purple-600 shadow-lg shadow-violet-600/20 transition-transform duration-300 group-hover:scale-105">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent shadow-lg shadow-primary/20 transition-transform duration-300 group-hover:scale-105">
               <Heart className="h-5 w-5 text-primary-foreground" />
             </div>
             <span className="text-xl font-bold tracking-tight text-foreground">MedCare</span>
@@ -242,7 +243,7 @@ export default function LoginPage() {
                     placeholder={t('emailPlaceholder') || "admin@hospital.com"}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="h-12 pl-10 transition-all duration-200 border-border/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                    className="h-12 pl-10 transition-all duration-200 border-border/60 hover:border-border focus:border-primary/50 focus:ring-2 focus:ring-primary/20 shadow-sm"
                     required
                   />
                 </div>
@@ -261,7 +262,7 @@ export default function LoginPage() {
                     placeholder={t('passwordPlaceholder') || "8+ characters"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="h-12 pl-10 pr-10 transition-all duration-200 border-border/60 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+                    className="h-12 pl-10 pr-10 transition-all duration-200 border-border/60 hover:border-border focus:border-primary/50 focus:ring-2 focus:ring-primary/20 shadow-sm"
                     required
                   />
                   <button
@@ -288,18 +289,20 @@ export default function LoginPage() {
               </div>
 
               {/* Login Button */}
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="h-12 w-full shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/30 active:scale-[0.98]"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-2">
-                    <span className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-                    {t('signingIn')}
-                  </span>
-                ) : t("login")}
-              </Button>
+              <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.98 }}>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="h-12 w-full shadow-lg shadow-primary/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/30"
+                >
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <span className="h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                      {t('signingIn')}
+                    </span>
+                  ) : t("login")}
+                </Button>
+              </motion.div>
 
               {error && (
                 <motion.p
@@ -343,7 +346,7 @@ export default function LoginPage() {
                       key={i}
                       variant="outline"
                       size="icon"
-                      className="h-10 w-10 rounded-full transition-all duration-200 hover:scale-110 hover:bg-muted/30 hover:border-primary/30"
+                      className="h-10 w-10 rounded-full transition-all duration-300 hover-lift hover:bg-muted/30 hover:border-primary/30 hover:text-primary"
                     >
                       {icon}
                     </Button>

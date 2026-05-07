@@ -166,18 +166,18 @@ export function DashboardHeader() {
 
   return (
     <header 
-      className="sticky top-0 z-30 flex h-11 items-center justify-between border-b border-border/50 bg-background/80 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
+      className="sticky top-0 z-30 flex h-12 items-center justify-between border-b border-border/40 bg-background/80 px-4 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
       {/* Search */}
       <div className="flex items-center gap-2 flex-1 max-w-md">
         <div className="relative flex-1 hidden sm:block">
-          <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRtl ? "right-2.5" : "left-2.5")} />
+          <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRtl ? "right-3" : "left-3")} />
           <Input
             placeholder={t("search")}
             className={cn(
-              "h-7 w-full text-xs bg-muted/30 border-transparent focus:border-primary/30 focus:bg-background focus:ring-2 focus:ring-primary/10 transition-all duration-200",
-              isRtl ? "pr-8 text-right" : "pl-8 text-left"
+              "h-8 w-full text-[13px] bg-muted/20 border-transparent hover:bg-muted/30 focus:border-primary/30 focus:bg-background focus:ring-2 focus:ring-primary/10 transition-all duration-300 shadow-sm rounded-md",
+              isRtl ? "pr-9 text-right" : "pl-9 text-left"
             )}
             value={searchQuery}
             onChange={(e) => {
@@ -193,12 +193,13 @@ export function DashboardHeader() {
             <>
               <div className="fixed inset-0 z-40" onClick={() => setShowResults(false)} />
               <motion.div
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: 10, scale: 0.98, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: 10, scale: 0.98, filter: "blur(4px)" }}
+                transition={{ duration: 0.2 }}
                 className={cn(
-                  "absolute top-10 w-80 z-50 bg-card border border-border shadow-lg rounded-lg overflow-hidden",
-                  isRtl ? "right-3" : "left-3"
+                  "absolute top-11 w-[320px] z-50 bg-card border border-border/50 shadow-xl rounded-xl overflow-hidden",
+                  isRtl ? "right-0" : "left-0"
                 )}
               >
                 <ScrollArea className="max-h-72">
@@ -293,7 +294,7 @@ export function DashboardHeader() {
       {/* Filters - Hidden on smaller screens */}
       <div className={cn("hidden xl:flex items-center gap-2", isRtl && "flex-row-reverse")}>
         <Select value={selectedSite} onValueChange={setSelectedSite} disabled>
-          <SelectTrigger className="h-7 w-32 text-xs">
+          <SelectTrigger className="h-8 w-32 text-xs bg-muted/20 border-transparent hover:bg-muted/30 transition-colors">
             <SelectValue placeholder={t("selectSite")} />
           </SelectTrigger>
           <SelectContent>
@@ -302,7 +303,7 @@ export function DashboardHeader() {
         </Select>
 
         <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-          <SelectTrigger className="h-7 w-36 text-xs">
+          <SelectTrigger className="h-8 w-36 text-xs bg-muted/20 border-transparent hover:bg-muted/30 transition-colors">
             <SelectValue placeholder={t("selectDepartment")} />
           </SelectTrigger>
           <SelectContent>
@@ -336,10 +337,15 @@ export function DashboardHeader() {
         {/* Notifications */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" className="relative h-7 w-7">
-              <Bell className="h-3.5 w-3.5" />
+            <Button variant="ghost" size="icon" className="relative h-8 w-8 hover:bg-muted/50 rounded-full">
+              <motion.div
+                animate={unreadCount > 0 ? { rotate: [0, -10, 10, -10, 10, 0] } : {}}
+                transition={{ repeat: Infinity, repeatDelay: 5, duration: 0.5 }}
+              >
+                <Bell className={cn("h-4 w-4", unreadCount > 0 && "text-primary")} />
+              </motion.div>
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-destructive text-[8px] font-bold text-white">
+                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white shadow-sm ring-2 ring-background">
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
@@ -414,13 +420,13 @@ export function DashboardHeader() {
         {/* User Menu */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className={cn("h-7 gap-1.5 pl-1 pr-2", isRtl && "flex-row-reverse")}>
-              <Avatar className="h-5 w-5 rounded">
-                <AvatarFallback className="bg-primary text-primary-foreground text-[9px] font-semibold rounded">
+            <Button variant="ghost" className={cn("h-8 gap-2 pl-1.5 pr-2.5 rounded-full hover:bg-muted/50", isRtl && "flex-row-reverse")}>
+              <Avatar className="h-6 w-6 rounded-full ring-1 ring-border/50 shadow-sm">
+                <AvatarFallback className="bg-primary/10 text-primary text-[10px] font-bold rounded-full">
                   {user?.name?.split(" ").map((n) => n[0]).join("") || "U"}
                 </AvatarFallback>
               </Avatar>
-              <span className="hidden md:inline text-xs font-medium truncate max-w-20">
+              <span className="hidden md:inline text-[13px] font-medium truncate max-w-24">
                 {user?.name?.split(' ')[0] || "User"}
               </span>
               <ChevronDown className="h-3 w-3 text-muted-foreground hidden md:block" />

@@ -278,7 +278,7 @@ export default function WorkOrdersPage() {
   )
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <AnimatedSection className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <div className="p-1.5 rounded-lg bg-primary/10">
@@ -367,7 +367,7 @@ export default function WorkOrdersPage() {
         </div>
       </AnimatedSection>
 
-      <StaggerContainer className="grid gap-2.5 grid-cols-2 lg:grid-cols-4">
+      <StaggerContainer className="grid gap-2 sm:gap-3 grid-cols-2 lg:grid-cols-4">
         {[
           { label: t('inProgress'), value: workOrders.filter(wo => wo.status === 'IN_PROGRESS').length, icon: Clock, color: "text-info", bg: "bg-info/10" },
           { label: t('created'), value: workOrders.filter(wo => wo.status === 'CREATED').length, icon: AlertCircle, color: "text-primary", bg: "bg-primary/10" },
@@ -375,14 +375,14 @@ export default function WorkOrdersPage() {
           { label: t('urgent'), value: workOrders.filter(wo => wo.priority === 'CRITICAL').length, icon: AlertCircle, color: "text-destructive", bg: "bg-destructive/10" },
         ].map((stat, i) => (
           <motion.div key={i} variants={fadeInUpItem}>
-            <Card className="kpi-card kpi-glow border-border/50 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-premium-lg">
-              <CardContent className="flex items-center gap-2 p-2.5">
-                <div className={`rounded-xl p-2 ${stat.bg} transition-transform duration-300 group-hover:scale-110`}>
-                  <stat.icon className={`h-4 w-4 ${stat.color}`} />
+            <Card variant="glass" hover="lift" className="h-full">
+              <CardContent className="flex items-center gap-3 p-4">
+                <div className={`rounded-xl p-2.5 ${stat.bg} transition-transform duration-300 group-hover:scale-110 shrink-0`}>
+                  <stat.icon className={`h-5 w-5 ${stat.color}`} />
                 </div>
-                <div className="min-w-0">
-                  <p className="text-[9px] text-muted-foreground uppercase tracking-wider truncate">{stat.label}</p>
-                  <p className="text-lg font-bold tracking-tight text-foreground">{stat.value}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate mb-1">{stat.label}</p>
+                  <p className="text-2xl font-bold tracking-tight text-foreground">{stat.value}</p>
                 </div>
               </CardContent>
             </Card>
@@ -391,11 +391,11 @@ export default function WorkOrdersPage() {
       </StaggerContainer>
 
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex-1 min-w-48">
-          <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRtl ? "right-2" : "left-2")} />
+        <div className="relative flex-1 min-w-[200px]">
+          <Search className={cn("absolute top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground", isRtl ? "right-3" : "left-3")} />
           <Input 
             placeholder={t('searchWorkOrders')} 
-            className={cn("h-7 text-xs", isRtl ? "pr-7" : "pl-7")}
+            className={cn("h-8 text-[13px] bg-muted/20 border-transparent hover:bg-muted/30 focus:border-primary/30 focus:bg-background transition-colors", isRtl ? "pr-9" : "pl-9")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -404,13 +404,13 @@ export default function WorkOrdersPage() {
           variant="outline" 
           size="sm"
           onClick={() => setShowArchived(!showArchived)}
-          className={cn("h-7 text-xs", showArchived && "bg-primary/10 border-primary text-primary")}
+          className={cn("h-8 text-xs bg-muted/20 border-transparent hover:bg-muted/30", showArchived && "bg-primary/10 border-primary text-primary")}
         >
           {showArchived ? t('hideArchived') : t('showArchived')}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="h-7 text-xs gap-1.5">
+            <Button variant="outline" size="sm" className="h-8 text-xs gap-1.5 bg-muted/20 border-transparent hover:bg-muted/30">
               <Filter className="h-3 w-3" />
               {filter === 'all' ? t('allStatuses') : translateEnum('status', filter, language)}
             </Button>
@@ -440,7 +440,7 @@ export default function WorkOrdersPage() {
         </DropdownMenu>
       </div>
 
-      <Card>
+      <Card variant="glass" className="overflow-hidden">
         <CardContent className="p-0">
           <ResponsiveDataTable
             columns={columns}
